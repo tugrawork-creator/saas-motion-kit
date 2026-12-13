@@ -9,6 +9,9 @@ on:
       - "**/STORYBOARD.md"
       - "examples/community/**"
       - "tools/**"
+      - ".claude-plugin/**"
+      - "skills/**"
+      - "CHANGELOG.md"
       - ".github/workflows/variety-audit.yml"
   push:
     branches: [main]
@@ -16,6 +19,9 @@ on:
       - "**/STORYBOARD.md"
       - "examples/community/**"
       - "tools/**"
+      - ".claude-plugin/**"
+      - "skills/**"
+      - "CHANGELOG.md"
       - ".github/workflows/variety-audit.yml"
 
 permissions:
@@ -40,6 +46,21 @@ jobs:
             echo "::endgroup::"
           done < <(git ls-files '**/STORYBOARD.md' 'STORYBOARD.md' | grep -v '^templates/')
           exit $status
+      - name: Plugin manifests
+        run: |
+          python - <<'PY'
+          import json, re
+          plugin = json.load(open(".claude-plugin/plugin.json", encoding="utf-8"))
+          market = json.load(open(".claude-plugin/marketplace.json", encoding="utf-8"))
+          entry = market["plugins"][0]
+          assert entry["name"] == plugin["name"], "the marketplace entry and plugin.json must share one name"
+          assert "version" not in entry, "set the version in plugin.json only"
+          newest = re.search(r"^## v(\d+(?:\.\d+)*)", open("CHANGELOG.md", encoding="utf-8").read(), re.M).group(1)
+          want = ".".join((newest.split(".") + ["0", "0"])[:3])
+          assert plugin["version"] == want, f"plugin.json says {plugin['version']} but the newest changelog entry is v{newest}: bump the plugin version, or installed copies never update"
+          print("plugin", plugin["name"], plugin["version"])
+          PY
+          test -f skills/saas-motion-video/SKILL.md
       - name: Community examples pre-flight
         run: python tools/preflight.py --all
       - name: Theme picker smoke test

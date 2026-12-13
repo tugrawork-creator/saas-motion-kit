@@ -1,0 +1,21 @@
+{
+  "name": "saas-motion-kit",
+  "description": "Make promo and motion videos for software products with HyperFrames: a 7-stage process with a review gate at each stage, a variety audit that catches repetition before you build, 110 storyboard themes and a 24-transition atlas.",
+  "version": "2.1.0",
+  "author": {
+    "name": "tugrawork-creator",
+    "url": "https://github.com/tugrawork-creator"
+  },
+  "homepage": "https://tugrawork-creator.github.io/saas-motion-kit/",
+  "repository": "https://github.com/tugrawork-creator/saas-motion-kit",
+  "license": "MIT",
+  "keywords": [
+    "video",
+    "motion",
+    "hyperframes",
+    "promo",
+    "storyboard",
+    "saas",
+    "agent-skills"
+  ]
+}

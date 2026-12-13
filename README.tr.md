@@ -58,63 +58,28 @@ Kit üç şeyden oluşuyor: aşamalı bir süreç, bir bileşen stratejisi ve **
   ```
 - **`tools/history_report.py`** video geçmişinizi tek sayfalık bir rapora çevirir: sürekli başvurduğunuz geçiş, giriş ve ease'ler ile hiç denemediğiniz atlas geçişleri ve temalar. `variety_audit.py --append` artık `--theme NNN` de alıyor, böylece geçmiş hangi videoda hangi temanın kullanıldığını biliyor.
 - **GitHub Action** ([`variety-audit.yml`](.github/workflows/variety-audit.yml)) her push ve pull request'te bütün `STORYBOARD.md` dosyalarını denetler. Kendini tekrar eden bir storyboard kontrolden geçemez.
-- **Şablon repo.** GitHub'da **Use this template** ile araçları, yaratıcı kuralları ve denetim Action'ı hazır kendi video reponuzu başlatabilirsiniz.
-- **Önce ve sonra, yan yana:** Acme Suite döngüsünün v1 ve v2 hâlleri [v1.2 release](https://github.com/tugrawork-creator/saas-motion-kit/releases/tag/v1.2) sayfasında yan yana oynuyor.
+- **Şablon repo.** ### Eklenti olarak kurun (klonlamadan)
 
-</details>
+Kiti kendi proje klasörünüzün içinden kullanın:
 
-<details>
-<summary><b>v1.1'de neler yeniydi: yaratıcı kas</b></summary>
+```bash
+claude plugin marketplace add tugrawork-creator/saas-motion-kit
+claude plugin install saas-motion-kit@saas-motion-kit
 
-- **[`creative/`](creative)** artık kitin kalbi. İçinde her storyboard'da sorulacak 7 soru, "şu mesajı şu tonda vermek istiyorum" diyen [ton matrisi](creative/tone-matrix.md), [tekrar kuralları](creative/variety-rules.md) ve 15 dakikada yeni bileşen icat etmek için [bileşen atölyesi](creative/component-forge.md) var.
-- **[Geçiş atlası](https://tugrawork-creator.github.io/saas-motion-kit/transitions/):** 24 anlatımsal geçiş, her biri canlı demolu: match cut, nesne ya da kelime taşıma, kamera hareketleri, maskeler, malzeme ve zaman geçişleri.
-- **`tools/variety_audit.py`:** storyboard defterindeki tekrarları yakalar. Aynı geçiş, giriş, ease ya da yön; eşit çekim süreleri; eksik sürpriz; vurgu renginin aşırı kullanımı; ton uyuşmazlığı ve eksik yeni bileşen. `--history` ile önceki videolarınızı hatırlar.
-- **Acme örneği bir ders olarak yeniden kuruldu.** Aracı kendi ilk taslağımızda çalıştırdık ve **11 tekrar** yakaladı: aynı dönüş 5 kez, aynı başlık girişi, her yerde aynı ease, eşit süreler, hiç sürpriz yok. v2'de her ürünün kendi girişi var (bulanıktan harf harf, maske silme, sahneler arası taşınan kelime, yukarıdan düşme). Dönüşler farklılaştı (hareket bulanıklıklı kamçı, yavaş sinüs), süreler eşit değil. Forecast'te ekranın teal renge boğulduğu, kameranın yaklaştığı bir sürpriz var. Önce/sonra [`examples/acme-suite-loop`](examples/acme-suite-loop) klasöründe, yeni video [v1.1 release](https://github.com/tugrawork-creator/saas-motion-kit/releases/tag/v1.1) sayfasında.
-- Storyboard şablonu artık **"Mesaj ve ton"** cümlesi ve sahne başına bir satırlık **hareket defteri** ile başlıyor. `/saas-motion-video` skill'i de build'den önce bir **yaratıcı kontrol** kapısı çalıştırıyor.
+# videoyu kuran HyperFrames skill'leri
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
+```
 
-</details>
+Ardından Claude Code'da, kendi projenizde:
 
-## İçinde neler var
+```
+/saas-motion-kit:saas-motion-video  https://urununuz.com için 45 sn'lik LinkedIn tanıtımı yapalım. Tema 055 (Bento Grid), müzikli, seslendirmesiz.
+```
 
-| Klasör | Açıklama |
-|---|---|
-| `creative/` | **Yaratıcı kas:** 7 soru, ton matrisi, tekrar kuralları, bileşen atölyesi, geçiş atlası, insan katmanı ve referanslar |
-| `examples/human-layer-ots/` | **İnsan katmanı pilotu:** kurgusal nöbetçi mühendis, laptop ekranına takip edilen gerçek arayüz, 3D tutorial'a dalış; fal shot listesi ve yer tutucu plate'ler |
-| `examples/community/` | **Topluluk filmleri:** kitle gerçek ürünler için yapılmış filmler; her biri brief'i, storyboard'u ve kompozisyonuyla. [Sizinkini ekleyin](CONTRIBUTING.md#add-your-film) |
-| `playbook/` | Her aşamanın sonunda bir karar kapısı olan 7 aşamalı üretim rehberi |
-| `components/` | **Temiz ya da hayali bileşen** kuralı: ürünün arayüzü temizse gerçeğini canlandır, değilse hayali bileşen tasarla |
-| `docs/` | Tema galerisi (GitHub Pages). **110 tema** var; her birinde 4 anahtar kare, bileşen kiti, hareket notları ve referanslar bulunuyor |
-| `examples/six-films/` | **Aynı hikâye, altı film:** tek bir 12 sn'lik senaryonun altı temadaki hâli; her birinin storyboard'u, hareket defteri ve yeni bileşeni, ayrıca ortak brief |
-| `examples/acme-suite-loop/` | Eksiksiz bir HyperFrames projesi: stant ekranı için sessiz, kesintisiz dönen 40 saniyelik 3D döngü |
-| `.claude/skills/saas-motion-video/` | Bütün süreci sizinle birlikte yürüten Claude Code skill'i |
-| `templates/` | BRIEF, STORYBOARD ve tema sayfası şablonları |
-| `examples/prompts/` | Bitmiş videoları üreten gerçek prompt'lar ve şablonları |
-| `tools/` | **Tekrar denetimi**, pull request ön kontrolü, fal shot listesi çalıştırıcı, yeşil ekran takibi, tema seçici, geçmiş raporu, teslim (4K → 1080p/2K), döngü birleşim kontrolü, sıcak arayüz efekt sesi üretici, galeri araçları |
-| `.github/workflows/` | GitHub Action olarak tekrar denetimi: her push ve pull request'te bütün storyboard'lar kontrol edilir |
+Eklenti playbook'u, yaratıcı rehberleri, şablonları, araçları ve tema verisini beraberinde getirir; brief, storyboard ve kompozisyon sizin projenize yazılır. Güncellemek için: `claude plugin update saas-motion-kit@saas-motion-kit`. Python 3 ve ffmpeg gerekir.
 
-## Süreç: 7 aşama, 7 kapı
-
-1. **Brief:** tek mesaj, format, süre, ses kararı.
-2. **Bileşenler:** ürünün arayüzü temiz mi? Temizse yakala ve canlandır, değilse hayali bileşen tasarla.
-3. **Tema:** galeriden 2–3 tema seçip birini onaylayın.
-4. **Storyboard:** Kanca → Tanıtım → Kanıt anı → Çağrı akışını karelerle kurun. **Yaratıcı kontrol** bu aşamada zorunlu: mesaj ve ton cümlesini yazın, hareket defterini doldurun ve `python tools/variety_audit.py STORYBOARD.md` çalıştırın.
-5. **Build:** HyperFrames kompozisyonu, seek-safe animasyon.
-6. **Ses:** müzik, efekt sesi ya da bilinçli bir sessizlik.
-7. **Teslim:** 4K render, ardından Lanczos ile küçültme; ses normalizasyonu ve döngü kontrolü.
-
-Her aşama bir **insan kararıyla** biter. Üretimi ajan yapar, zevk kararlarını kapılarda siz verirsiniz. Videoyu "insan yapmış" hissettiren bu iş bölümüdür.
-
-## Temiz bileşen ya da hayali bileşen
-
-- **Ürünün arayüzü temizse** (tutarlı, sade, güncel): arayüzü yakalayın ve gerçek bileşenleri canlandırın. Ekran görüntüsü yapıştırmayın; kartları ve tabloları tasarım token'larıyla HTML olarak yeniden kurun.
-- **Temiz değilse** (eski ekranlar, kalabalık yönetim panelleri, henüz tasarlanmamış ürün): **hayali bileşenler** tasarlayın. Bunlar ürünün gerçekten ne yaptığını anlatan, sadeleştirilmiş arayüz parçalarıdır.
-- **Asla** olmayan bir özelliği, sahte rakamı ya da uydurma müşteriyi göstermeyin.
-
-## 110 tema, tek hikâye
-
-Aynı 45 saniyelik hikâye 11 ailede 110 farklı görsel dille çizildi. Hikâye hayali **Acme Pulse** ürünü üzerine: metrikleri arka planda izleyen, anomaliyi müşteri fark etmeden yakalayan ve kararı insana bırakan bir yapay zekâ. Galeriden beğendiğiniz temaları seçip numaralarını brief'inize yazmanız yeterli.
-
-## Hızlı başlangıç
+### Ya da klonlayın
 
 GitHub'da **Use this template** ile denetim Action'ı hazır kendi reponuzu açabilir ya da kiti klonlayabilirsiniz:
 

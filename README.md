@@ -93,7 +93,7 @@ This kit trains that creative muscle. It combines a staged process, a component 
 | [`examples/six-films/`](examples/six-films) | **Same story, six films:** one 12 s script built in six themes, each with its storyboard, ledger and new component, plus the shared brief |
 | [`examples/human-layer-ots/`](examples/human-layer-ots) | **Human layer pilot:** a fictional on-call engineer, the real UI tracked onto their laptop, a dive into a 3D tutorial; the fal shot list and stand-in plates |
 | [`examples/acme-suite-loop/`](examples/acme-suite-loop) | A complete HyperFrames project: a silent, seamless 40 s 3D booth loop, with its v1 → v2 variety-audit lesson |
-| [`.claude/skills/saas-motion-video/`](.claude/skills/saas-motion-video) | A Claude Code skill that runs the whole process with you |
+| [`skills/saas-motion-video/`](skills/saas-motion-video) | The Claude Code skill that runs the whole process with you. Install it as a plugin, or clone the repo and it is already there |
 | [`templates/`](templates) | `BRIEF.md`, `STORYBOARD.md` and the theme-sheet template |
 | [`examples/prompts/`](examples/prompts) | Real prompts that produced finished films, each with a fill-in template |
 | [`tools/`](tools) | **Variety audit**, pull-request pre-flight, theme picker, history report, delivery (4K → 1080p/2K), loop-seam check, warm UI SFX synth, gallery builders |
@@ -142,9 +142,32 @@ Each sheet shows **Hook → Reveal → Proof moment → CTA**. It also lists six
 
 ## Quick start
 
-**Requirements:** Node.js 22+, ffmpeg, Claude Code. HyperFrames downloads its own headless Chrome.
+**Requirements:** Node.js 22+, Python 3, ffmpeg, Claude Code. HyperFrames downloads its own headless Chrome.
 
-Click **Use this template** on GitHub to start your own film repo with the audit Action already wired in, or clone the kit:
+### Install it as a plugin (no clone)
+
+Use the kit from inside your own project folder:
+
+```bash
+claude plugin marketplace add tugrawork-creator/saas-motion-kit
+claude plugin install saas-motion-kit@saas-motion-kit
+
+# the HyperFrames skills, which do the building (not vendored here)
+claude plugin marketplace add heygen-com/hyperframes
+claude plugin install hyperframes@hyperframes
+```
+
+Then, in Claude Code, in your project:
+
+```
+/saas-motion-kit:saas-motion-video  Make a 45 s LinkedIn promo for https://your-product.com — theme 055 (Bento Grid), music-driven, no voiceover.
+```
+
+The plugin brings the playbook, the creative guides, the templates, the tools and the theme data with it; your brief, storyboard and composition are written in your project. Update with `claude plugin update saas-motion-kit@saas-motion-kit`.
+
+### Or clone it
+
+Click **Use this template** on GitHub to start your own film repo with the audit Action already wired in, or clone the kit to read it, run the examples and contribute:
 
 ```bash
 # 1. get the kit
