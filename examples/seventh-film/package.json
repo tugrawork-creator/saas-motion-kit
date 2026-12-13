@@ -1,0 +1,13 @@
+{
+  "name": "seventh-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.40 preview",
+    "lint": "npx --yes hyperframes@0.10.40 lint",
+    "check": "npx --yes hyperframes@0.10.40 check",
+    "render": "npx --yes hyperframes@0.10.40 render",
+    "render:4k": "npx --yes hyperframes@0.10.40 render --quality delivery --resolution square-4k --player-ready-timeout 180000 --output renders/film-2160.mp4",
+    "share": "npx --yes hyperframes@0.10.40 share"
+  }
+}

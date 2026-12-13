@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>03 · Countdown (4.5–6.4 s): 3, 2, 1 while the ticks close up</title>
+  </head>
+  <body>
+    <template id="countdown-template">
+      <link rel="stylesheet" href="../assets/film.css" />
+      <style>
+        [data-composition-id="countdown"] {
+          position: absolute;
+          inset: 0;
+        }
+      </style>
+      <div id="countdown-root" data-composition-id="countdown" data-width="1080" data-height="1080" data-duration="1.9">
+        <div class="stage">
+          <!-- the arrow turns in three steps and the tick spacing closes with each: assets/rig.js -->
+          <div class="rig" id="countdown-rig"></div>
+
+          <div class="lockup">
+            <img src="../assets/brand/acme-mark.svg" alt="Acme" />
+            <span class="lockup-word">Acme Pulse</span>
+          </div>
+          <div class="ro-win">
+            <span class="ro-num" id="countdown-n3" data-layout-allow-overlap data-layout-allow-overflow>3</span>
+            <span class="ro-num" id="countdown-n2" data-layout-allow-overlap data-layout-allow-overflow>2</span>
+            <span class="ro-num" id="countdown-n1" data-layout-allow-overlap data-layout-allow-overflow>1</span>
+          </div>
+          <div class="ro-unit" id="countdown-unit-a" data-layout-allow-overlap>deploys away</div>
+          <div class="ro-unit" id="countdown-unit-b" data-layout-allow-overlap>deploy away</div>
+          <div class="ro-sub mono">FINDING THE CAUSE OF −18%</div>
+          <div class="trail mono">
+            <div class="trail-row" id="countdown-row-1">#2233 web<b>1</b></div>
+            <div class="trail-row" id="countdown-row-2">#2232 search<b>2</b></div>
+            <div class="trail-row to" id="countdown-row-3">#2231 checkout-api<b>3</b></div>
+          </div>
+          <div class="chip mono" id="countdown-chip"><span>#2231 · checkout-api</span></div>
+        </div>
+      </div>
+      <script src="../assets/rig.js"></script>
+      <script>
+        (function () {
+          var T = HomingRig.T, t0 = 4.5;
+          var tl = gsap.timeline({ paused: true });
+          HomingRig.mount(document.getElementById("countdown-rig"), t0, 1.9).addTo(tl);
+
+          var ROW = 48; // one trail row
+          function roll(out, into, at) {
+            tl.fromTo(out, { yPercent: 0 }, { yPercent: -100, duration: 0.3, ease: "power2.out" }, at);
+            tl.fromTo(into, { yPercent: 100 }, { yPercent: 0, duration: 0.3, ease: "power2.out" }, at);
+          }
+
+          // Turn 1: past #2233 web. The number rolls 3 → 2 and the trail scrolls one row.
+          var a = T.turn1 - t0;
+          roll("#countdown-n3", "#countdown-n2", a);
+          tl.fromTo("#countdown-row-1", { y: 0, opacity: 1 }, { y: -ROW, opacity: 0, duration: 0.3, ease: "power2.out" }, a);
+          tl.fromTo("#countdown-row-2", { y: 0 }, { y: -ROW, duration: 0.3, ease: "power2.out" }, a);
+          tl.fromTo("#countdown-row-3", { y: 0 }, { y: -ROW, duration: 0.3, ease: "power2.out" }, a);
+
+          // Turn 2: past #2232 search. 2 → 1, and "deploys" loses its s.
+          var b = T.turn2 - t0;
+          tl.fromTo("#countdown-n1", { yPercent: 100 }, { yPercent: 0, duration: 0.3, ease: "power2.out" }, b);
+          tl.to("#countdown-n2", { yPercent: -100, duration: 0.3, ease: "power2.out" }, b);
+          tl.fromTo("#countdown-unit-a", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "none" }, b);
+          tl.fromTo("#countdown-unit-b", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, b);
+          tl.fromTo("#countdown-row-2", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power2.out" }, b);
+          tl.to("#countdown-row-2", { y: -2 * ROW, duration: 0.3, ease: "power2.out" }, b);
+          tl.to("#countdown-row-3", { y: -2 * ROW, duration: 0.3, ease: "power2.out" }, b);
+
+          // Turn 3: the arrow straightens and the last row of the trail collapses into
+          // one chip at its tip. The chip is where the green will come from.
+          var c = T.turn3 - t0;
+          tl.to("#countdown-row-3", { x: -34, y: -2 * ROW + 46, opacity: 0, duration: 0.2, ease: "power2.in" }, c);
+          tl.fromTo("#countdown-chip", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: "power3.out" }, c + 0.08);
+
+          window.__timelines["countdown"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

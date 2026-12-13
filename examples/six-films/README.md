@@ -51,3 +51,7 @@ The new components came from one question: *what does this theme's medium do wit
 ## How they were made
 
 Six Claude Code agents with the HyperFrames skills worked in parallel from the same brief, one theme each. Every film was checked with `hyperframes lint` (0 errors), `hyperframes snapshot` and `hyperframes check` (0 errors, text contrast WCAG AA), and rendered at 1080×1080. The grid was put together with ffmpeg from the six renders, all starting on the same frame, so the beats line up across all six.
+
+## A seventh film
+
+The brief was handed to an agent with a seventh theme, 110 Homing Arrow, and the result is in [`../seventh-film/`](../seventh-film): the same script, built one scene per file for HyperFrames 0.10.

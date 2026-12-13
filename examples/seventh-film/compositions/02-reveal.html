@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>02 · Reveal (3–4.5 s): one arrow locks, Acme Pulse gives a distance</title>
+  </head>
+  <body>
+    <template id="reveal-template">
+      <link rel="stylesheet" href="../assets/film.css" />
+      <style>
+        [data-composition-id="reveal"] {
+          position: absolute;
+          inset: 0;
+        }
+      </style>
+      <div id="reveal-root" data-composition-id="reveal" data-width="1080" data-height="1080" data-duration="1.5">
+        <div class="stage">
+          <!-- the ghosts collapse into one arrow, the field warms one step: assets/rig.js -->
+          <div class="rig" id="reveal-rig"></div>
+
+          <!-- leaves: the hook's words, exactly where 01-hook.html left them -->
+          <div class="ttl" id="reveal-ttl"><i class="dot"></i>Checkout conversion</div>
+          <div class="ro-unit" id="reveal-unit-a" data-layout-allow-overlap>Where from?</div>
+          <div class="ro-sub mono" id="reveal-sub-a" data-layout-allow-overlap>38 DASHBOARDS OPEN</div>
+
+          <!-- arrives: the mark, the name, a distance and the three deploys in between -->
+          <div class="lockup">
+            <img id="reveal-mark" src="../assets/brand/acme-mark.svg" alt="Acme" />
+            <span class="lockup-word" id="reveal-word">Acme Pulse</span>
+          </div>
+          <div class="ro-win">
+            <span class="ro-num" id="reveal-num-a" data-layout-allow-overlap data-layout-allow-overflow>−18%</span>
+            <span class="ro-num" id="reveal-num-b" data-layout-allow-overlap data-layout-allow-overflow>3</span>
+          </div>
+          <div class="ro-unit" id="reveal-unit-b" data-layout-allow-overlap>deploys away</div>
+          <div class="ro-sub mono" id="reveal-sub-b" data-layout-allow-overlap>FINDING THE CAUSE OF −18%</div>
+          <div class="trail mono">
+            <div class="trail-row" id="reveal-row-1">#2233 web<b>1</b></div>
+            <div class="trail-row" id="reveal-row-2">#2232 search<b>2</b></div>
+            <div class="trail-row to" id="reveal-row-3">#2231 checkout-api<b>3</b></div>
+          </div>
+        </div>
+      </div>
+      <script src="../assets/rig.js"></script>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          HomingRig.mount(document.getElementById("reveal-rig"), 3, 1.5).addTo(tl);
+
+          // The question leaves on the lock...
+          tl.fromTo("#reveal-ttl", { x: 0, opacity: 1 }, { x: -18, opacity: 0, duration: 0.2, ease: "power2.in" }, 0);
+          tl.fromTo("#reveal-unit-a", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "none" }, 0.04);
+          tl.fromTo("#reveal-sub-a", { opacity: 1 }, { opacity: 0, duration: 0.15, ease: "none" }, 0.04);
+
+          // ...and the readout rolls from a loss to a distance: −18% → 3 deploys away.
+          tl.fromTo("#reveal-num-a", { yPercent: 0 }, { yPercent: -100, duration: 0.32, ease: "power2.out" }, 0.04);
+          tl.fromTo("#reveal-num-b", { yPercent: 100 }, { yPercent: 0, duration: 0.32, ease: "power2.out" }, 0.04);
+          tl.fromTo("#reveal-unit-b", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 0.16);
+          tl.fromTo("#reveal-sub-b", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "none" }, 0.3);
+
+          // Acme Pulse: the mark lands with the lock, the name wipes out of it.
+          tl.fromTo("#reveal-mark", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.1);
+          tl.fromTo(
+            "#reveal-word",
+            { clipPath: "inset(0% 100% 0% 0%)", x: -14 },
+            { clipPath: "inset(0% 0% 0% 0%)", x: 0, duration: 0.5, ease: "expo.out" },
+            0.22
+          );
+
+          // The deploys between now and the cause, newest first.
+          tl.fromTo(
+            ["#reveal-row-1", "#reveal-row-2", "#reveal-row-3"],
+            { x: 28, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.3, ease: "power2.out", stagger: 0.09 },
+            0.62
+          );
+
+          window.__timelines["reveal"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

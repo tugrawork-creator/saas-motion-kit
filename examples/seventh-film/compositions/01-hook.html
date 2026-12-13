@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>01 · Hook (0–3 s): no bearing yet</title>
+  </head>
+  <body>
+    <template id="hook-template">
+      <link rel="stylesheet" href="../assets/film.css" />
+      <style>
+        [data-composition-id="hook"] {
+          position: absolute;
+          inset: 0;
+        }
+      </style>
+      <div id="hook-root" data-composition-id="hook" data-width="1080" data-height="1080" data-duration="3">
+        <div class="stage">
+          <!-- field, three ghost arrows, 38 waypoint pills, haptic ticks: assets/rig.js -->
+          <div class="rig" id="hook-rig"></div>
+          <div class="ttl"><i class="dot" id="hook-dot"></i>Checkout conversion</div>
+          <div class="ro-win"><span class="ro-num">−18%</span></div>
+          <div class="ro-unit">Where from?</div>
+          <div class="ro-sub mono">38 DASHBOARDS OPEN</div>
+        </div>
+      </div>
+      <script src="../assets/rig.js"></script>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          HomingRig.mount(document.getElementById("hook-rig"), 0, 3).addTo(tl);
+
+          // The alert dot beats with the haptic ticks: one per bar, four bars, no answer.
+          // (0.45 s, then every 0.75 s: the pace HomingRig gives the first four ticks.)
+          [0.45, 1.2, 1.95, 2.7].forEach(function (t) {
+            tl.to("#hook-dot", { scale: 1.55, duration: 0.07, ease: "power2.out" }, t);
+            tl.to("#hook-dot", { scale: 1, duration: 0.2, ease: "sine.inOut" }, t + 0.07);
+          });
+
+          window.__timelines["hook"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

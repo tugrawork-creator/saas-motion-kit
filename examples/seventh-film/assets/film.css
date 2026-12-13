@@ -1,0 +1,352 @@
+/* Seventh film · theme 110 Homing Arrow.
+   One stylesheet for every scene file, so an element that carries across a
+   scene boundary is the same pixels on both sides of the cut.
+   Fonts: SIL OFL 1.1 (see fonts/LICENSES.md). */
+@font-face {
+  font-family: "Manrope";
+  font-weight: 200 800;
+  font-display: block;
+  src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 600;
+  font-display: block;
+  src: url("fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2");
+}
+
+/* ---------- stage: one flat field, edge to edge ---------- */
+.stage {
+  --off: #f4f3ee;
+  --ink: #0e1726;
+  --slate: #586277;
+  --steel: #4a6a78;
+  --pine: #3e7468;
+  --ok: #1f9d55;
+  --coral: #ff5a4e;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--slate);
+  color: var(--off);
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+}
+.stage * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+.stage i {
+  font-style: normal;
+}
+
+/* ---------- the rig (built by assets/rig.js): field, arrow, ticks, waypoints ---------- */
+.rig,
+.rig-field {
+  position: absolute;
+  inset: 0;
+}
+.rig-arrow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+}
+.rig-arrow svg {
+  position: absolute;
+  left: -300px;
+  top: -300px;
+  width: 600px;
+  height: 600px;
+  overflow: visible;
+}
+.rig-way {
+  position: absolute;
+  width: 62px;
+  height: 38px;
+  border: 2px solid rgba(244, 243, 238, 0.4);
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.rig-ticks {
+  position: absolute;
+  left: 80px;
+  top: 590px;
+  width: 480px;
+  height: 30px;
+}
+.rig-tick {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 30px;
+  border-radius: 3px;
+  background: var(--off);
+}
+
+/* ---------- words shared by several scenes ---------- */
+.mono {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+}
+.ttl {
+  position: absolute;
+  left: 80px;
+  top: 78px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 44px;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.dot {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--coral);
+}
+.lockup {
+  position: absolute;
+  left: 80px;
+  top: 70px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  white-space: nowrap;
+}
+.lockup img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 25%;
+  box-shadow: 0 0 0 4px rgba(244, 243, 238, 0.92);
+}
+.lockup-word {
+  display: block;
+  font-size: 62px;
+  line-height: 96px;
+  letter-spacing: -0.03em;
+}
+
+/* distance readout, bottom-left: one number, one short unit line */
+.ro-win {
+  position: absolute;
+  left: 66px;
+  bottom: 190px;
+  width: 960px;
+  height: 246px;
+  overflow: hidden;
+}
+.ro-num {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  font-size: 300px;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ro-unit {
+  position: absolute;
+  left: 80px;
+  bottom: 110px;
+  font-size: 58px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.ro-sub {
+  position: absolute;
+  left: 80px;
+  bottom: 62px;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* deploy trail (top-right) and the chip it collapses into */
+.trail {
+  position: absolute;
+  right: 70px;
+  top: 66px;
+  text-align: right;
+  font-size: 28px;
+  line-height: 48px;
+  white-space: nowrap;
+}
+.trail-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  height: 48px;
+}
+.trail-row b {
+  display: block;
+  min-width: 44px;
+  height: 38px;
+  line-height: 38px;
+  border-radius: 10px;
+  background: rgba(244, 243, 238, 0.18);
+  text-align: center;
+  font-weight: 600;
+}
+.trail-row.to b {
+  background: var(--off);
+  color: #22323c;
+}
+.chip {
+  position: absolute;
+  left: 600px;
+  top: 108px;
+  width: 400px;
+  height: 62px;
+  border-radius: 100px;
+  background: var(--off);
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 62px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.chip span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  display: block;
+}
+
+/* arrival: "Here." and the two actions */
+.here {
+  position: absolute;
+  left: 69px;
+  bottom: 245px;
+  font-size: 236px;
+  line-height: 0.82;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  transform-origin: 0 100%;
+}
+.here-unit {
+  position: absolute;
+  left: 80px;
+  bottom: 172px;
+  font-size: 52px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.acts {
+  position: absolute;
+  left: 80px;
+  bottom: 62px;
+  height: 80px;
+  display: flex;
+  gap: 16px;
+}
+.btn {
+  position: relative;
+  height: 80px;
+  border: 3px solid var(--off);
+  border-radius: 100px;
+  font-size: 30px;
+  line-height: 74px;
+  text-align: center;
+  white-space: nowrap;
+}
+.btn-main {
+  width: 270px;
+  background: var(--off);
+  color: var(--ink);
+}
+.btn-main span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  display: block;
+}
+.btn-ghost {
+  padding: 0 40px;
+}
+.tap-ring {
+  position: absolute;
+  border: 3px solid rgba(244, 243, 238, 0.7);
+  border-radius: 100px;
+}
+.touch {
+  position: absolute;
+  left: 173px;
+  top: 936px;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: rgba(14, 23, 38, 0.3);
+  border: 3px solid rgba(244, 243, 238, 0.8);
+}
+
+/* the CTA lines. `.cta-l1` is also the "You decided." line of the proof:
+   same element, same styles, so the word "You" is identical on both sides of the cut. */
+.cta-l1 {
+  position: absolute;
+  left: 76px;
+  bottom: 308px;
+  font-size: 108px;
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  transform-origin: 0 100%;
+}
+.cta-l1 span {
+  display: inline-block;
+}
+.cta-l2w {
+  position: absolute;
+  left: 76px;
+  bottom: 200px;
+  width: 960px;
+  height: 108px;
+  overflow: hidden;
+}
+.cta-l2 {
+  display: block;
+  font-size: 108px;
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+.cta-btn {
+  position: absolute;
+  left: 80px;
+  bottom: 62px;
+  height: 100px;
+  padding: 0 58px 0 44px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-radius: 100px;
+  background: var(--off);
+  color: var(--ink);
+  font-size: 40px;
+  white-space: nowrap;
+}

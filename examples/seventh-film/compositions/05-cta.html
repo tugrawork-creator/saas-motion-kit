@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>05 · CTA (9–12 s): the arrow points at Start free</title>
+  </head>
+  <body>
+    <template id="cta-template">
+      <link rel="stylesheet" href="../assets/film.css" />
+      <style>
+        [data-composition-id="cta"] {
+          position: absolute;
+          inset: 0;
+        }
+        #cta-ring {
+          inset: -15px;
+          opacity: 0;
+        }
+      </style>
+      <div id="cta-root" data-composition-id="cta" data-width="1080" data-height="1080" data-duration="3">
+        <div class="stage">
+          <!-- still on green: the arrow swings round to the button, the ticks open back up: assets/rig.js -->
+          <div class="rig" id="cta-rig"></div>
+
+          <div class="lockup">
+            <img src="../assets/brand/acme-mark.svg" alt="Acme" />
+            <span class="lockup-word">Acme Pulse</span>
+          </div>
+
+          <div class="cta-l1" id="cta-l1"><span>You</span> <span id="cta-ship">ship.</span></div>
+          <div class="cta-l2w"><span class="cta-l2" id="cta-l2" data-layout-allow-overlap>Pulse watches.</span></div>
+          <div class="cta-btn" id="cta-btn">
+            <i class="dot" id="cta-led"></i>Start free
+            <i class="tap-ring" id="cta-ring"></i>
+          </div>
+        </div>
+      </div>
+      <script src="../assets/rig.js"></script>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          HomingRig.mount(document.getElementById("cta-rig"), 9, 3).addTo(tl);
+
+          // Type carry: the "You" of "You decided." grows into the first word of the line.
+          tl.fromTo("#cta-l1", { x: 4, y: 133, scale: 0.4815 }, { x: 0, y: 0, scale: 1, duration: 0.5, ease: "power3.inOut" }, 0);
+          tl.fromTo("#cta-ship", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, 0.36);
+          tl.fromTo("#cta-l2", { yPercent: 104 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0.62);
+
+          // The one action. The arrow is already pointing at it.
+          tl.fromTo("#cta-btn", { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, 0.85);
+          tl.fromTo("#cta-led", { scale: 0 }, { scale: 1, duration: 0.25, ease: "power2.out" }, 1.12);
+
+          // One ring, the same one the human's press left on Roll back. Then nothing moves.
+          tl.fromTo("#cta-ring", { opacity: 0 }, { opacity: 0.85, duration: 0.05, ease: "none" }, 1.55);
+          tl.to("#cta-ring", { opacity: 0, duration: 0.44, ease: "power2.out" }, 1.6);
+          tl.fromTo("#cta-ring", { scale: 1 }, { scale: 1.1, duration: 0.49, ease: "power2.out" }, 1.55);
+
+          window.__timelines["cta"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>
