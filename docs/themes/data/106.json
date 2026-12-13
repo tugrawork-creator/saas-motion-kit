@@ -1,0 +1,80 @@
+{
+ "id": "106",
+ "slug": "drop-test",
+ "name": "Drop Test",
+ "category": "hardware-ad",
+ "summary": "The durability ad, retold for software: a bad deploy lets go of checkout conversion in a test lab, Pulse films the fall frame by frame, and Roll back plays the footage in reverse.",
+ "look": "A cool-grey lab wall with a calibration grid, one vertical ruler scaled in percent, a specimen puck with an amber-and-ink tracking target, viewfinder corners and a mono clock in milliseconds; medium-weight sans headlines, square-cornered lab UI, teal for what Pulse sees and coral only for the impact.",
+ "components": [
+  {
+   "name": "Drop column",
+   "role": "a vertical ruler scaled in conversion points, 0 at the clamp and −18 at the plate (33 px per point, a tick per point, numerals every six), on a wall with a 60 px calibration grid"
+  },
+  {
+   "name": "Specimen",
+   "role": "the metric as a 230 × 84 px puck with a quartered amber-and-ink tracking target and its name; a pointer on its edge reads the ruler, and it never deforms"
+  },
+  {
+   "name": "Release clamp",
+   "role": "an ink beam with two jaws, tagged “deploy #2231 · 09:42”; the jaws snap open on the drop and close again after the rewind"
+  },
+  {
+   "name": "Strobe trail",
+   "role": "five ghost exposures at equal time steps, so the gaps widen as the fall accelerates (0.5, 2, 4.5, 8 and 12.5 points), each stamped T+101 to T+505; they turn teal on the way back up"
+  },
+  {
+   "name": "Viewfinder",
+   "role": "corner brackets, a REC dot, the clock in milliseconds and a state word (STANDBY, RELEASE, IMPACT, REWOUND); the high-speed camera itself is the Acme mark on a boom arm with a teal field of view"
+  },
+  {
+   "name": "Impact ring",
+   "role": "the film’s only coral: three flattened ellipses spreading across the plate marked PRODUCTION and a mono −18%; the Pulse card with Roll back / Acknowledge docks above it"
+  }
+ ],
+ "motion": [
+  {
+   "name": "Release on the drop",
+   "how": "the corner clock counts T−8000 ms down to zero through the hook, updated every frame; at 0:08.000 (bar-5 downbeat at 120 BPM) both jaws swing open 15° in two frames (power4.out) as the music drops. The specimen leaves on power2.in, the ease of real gravity"
+  },
+  {
+   "name": "Strobe fall",
+   "how": "the fall is one 0.606 s tween (free fall from 1.8 m, one ruler point per 10 cm) stretched over 12 s of screen time: timeScale ramps 1→0.05 in 0.4 s (sine.out) right after release. A ghost copy freezes every bar (2 s) at 0:10, 0:12, 0:14, 0:16 and 0:18, and the camera stays locked off so the widening gaps between ghosts carry the acceleration"
+  },
+  {
+   "name": "Impact and rewind",
+   "how": "bar-11 downbeat (0:20): four frames of hit-stop, then three coral rings, scaleX 0.2→1 and opacity 0.9→0 in 0.6 s (expo.out), 0.1 s apart, while the mix cuts to one low thud. The card slides in from the right at 0:22 (power3.out 0.4 s). The tap at 0:26 plays the same fall tween backwards over 4 s (power2.inOut): ghosts are re-absorbed, the clock runs back to T+0000 and the jaws close in two frames at 0:30 under a reversed swell"
+  }
+ ],
+ "story": "Hook: 38 specimens hang on three rails in a test lab under “How many dashboards did you check today?”; the viewfinder frames Signups while the clamp on Checkout conversion starts to open, and the clock counts down. Reveal: on the drop the clamp tagged deploy #2231 · 09:42 lets go, time slows, and the high-speed camera watching the fall is the Acme mark: “You ship. Pulse watches.” Proof: the specimen falls down the ruler past five strobe ghosts and hits the plate marked Production, the one coral moment: Checkout conversion −18% since 09:42, after deploy #2231; a human taps Roll back. CTA: the footage runs in reverse, the specimen is back in the clamp at 0 %, intact: “Every deploy is a drop test.” and Start free.",
+ "adapt": "Choose the one number your product protects and make it the specimen; the clamp is whatever lets go of it (a deploy, a migration, a price change, a campaign). Scale the ruler in that number’s real units and put your true figure at the plate. If your product has an undo, play the footage in reverse; if it only alerts, end on the freeze-frame with the measurement. Leave the clock as a footage clock unless you have measured your own detection time.",
+ "references": [
+  {
+   "url": "https://en.wikipedia.org/wiki/MIL-STD-810",
+   "note": "Test Method 516.8 Shock, Procedure IV (transit drop): the physical drop test that durability ads quote",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/High-speed_camera",
+   "note": "high-speed cameras: over 1,000 frames per second, played back in slow motion to study fast events such as crash tests",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Package_testing",
+   "note": "shock and impact testing: free-fall drop tests and instruments that measure the shock a product receives",
+   "verified": true
+  }
+ ],
+ "fit": {
+  "readability": 2,
+  "trust": 3,
+  "effort": "med",
+  "risk": "Lab chrome can bury the story, so keep to one ruler, one clock and one specimen; and the millisecond clock must never read as a detection-speed claim. It is the footage clock: print a latency only if you have measured it."
+ },
+ "best_for": [
+  "deploy & release safety",
+  "reliability & incident tools",
+  "infrastructure & security",
+  "products with a real undo"
+ ],
+ "file": "themes/106-drop-test.html"
+}

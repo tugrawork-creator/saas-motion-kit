@@ -7,5 +7,7 @@
 const f = document.getElementById("f");
 const name = new URLSearchParams(location.search).get("f") || "";
 if (/^\d{3}-[a-z0-9-]+\.html$/.test(name)) f.src = "themes/" + name;   // only local theme sheets, nothing else
-f.onload = () => { const g = f.contentDocument && f.contentDocument.querySelector(".grid"); if (g) f.style.top = -(g.getBoundingClientRect().top) + "px"; };
+// Position on load, and again once the sheet's web fonts have settled (a re-wrapped dek moves the grid).
+const place = () => { const g = f.contentDocument && f.contentDocument.querySelector(".grid"); if (g) f.style.top = -(g.getBoundingClientRect().top) + "px"; };
+f.onload = () => { place(); const fs = f.contentDocument && f.contentDocument.fonts; if (fs && fs.ready) fs.ready.then(place); };
 </script></body></html>

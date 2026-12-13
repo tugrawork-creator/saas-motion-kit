@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>109 · Fast Charge — saas-motion-kit</title>
+<link rel="stylesheet" href="../assets/brand/acme.css">
+<style>
+/* ===== SHARED SHEET CHROME — do not edit (every theme sheet looks alike) ===== */
+*{box-sizing:border-box;margin:0}
+body{background:#ECEBE6;color:var(--ink);font-family:var(--sans);padding:32px 40px 64px}
+.top{max-width:1400px;margin:0 auto 22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.back{font:500 13px var(--mono);color:var(--brand-deep);text-decoration:none;display:inline-block;margin-bottom:10px}
+.kicker{font:500 12px var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:400;font-size:46px;letter-spacing:-.01em;line-height:1.05;margin-top:4px}
+.dek{max-width:780px;color:#33415C;font-size:16px;line-height:1.55;margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 12px var(--mono);border-radius:100px;padding:6px 12px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}} @media(max-width:640px){.grid{grid-template-columns:1fr} body{padding:16px}}
+.cw{display:flex;flex-direction:column;gap:8px}
+.cell{aspect-ratio:1/1;container-type:inline-size;position:relative;overflow:hidden;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);--u:calc(100cqw/1080)}
+.lab{display:flex;justify-content:space-between;font:500 11.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.lab b{color:var(--ink)}
+.note{font-size:13.5px;line-height:1.5;color:#33415C} .note b{color:var(--ink)}
+.kit{max-width:1400px;margin:26px auto 0;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
+@media(max-width:1000px){.kit{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 1px 2px rgba(14,23,38,.05)}
+.panel h3{font:600 11.5px var(--mono);letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
+.panel ul{padding-left:18px;font-size:14px;line-height:1.55;color:#33415C} .panel li{margin:3px 0} .panel li b{color:var(--ink)}
+.panel p{font-size:14px;line-height:1.55;color:#33415C} .panel p+p{margin-top:8px}
+.panel a{color:var(--brand-deep);word-break:break-all}
+/* ===== THEME CSS BELOW — prefix every class with .tNNN- (NNN = theme number) ===== */
+/* ===== THEME CSS — t109 ===== */
+.t109-f{position:absolute;inset:0;overflow:hidden;background:#07090B;color:#EEF1EC;font-family:var(--sans)}
+.t109-clock{position:absolute;left:0;right:0;top:calc(var(--u)*58);text-align:center;font:400 calc(var(--u)*28) var(--mono);letter-spacing:.14em;color:#7C858C}
+.t109-n{position:absolute;left:0;right:0;top:calc(var(--u)*84);text-align:center;font-weight:200;font-size:calc(var(--u)*380);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.t109-cap{position:absolute;left:0;right:0;top:calc(var(--u)*468);text-align:center;font:400 calc(var(--u)*22) var(--mono);letter-spacing:.16em;color:#8A9399;white-space:nowrap}
+.t109-cap b{font-weight:600;color:var(--ok)}
+.t109-cap svg{width:calc(var(--u)*15);height:calc(var(--u)*23);vertical-align:calc(var(--u)*-5);margin-right:calc(var(--u)*12)}
+.t109-stamp{position:absolute;top:calc(var(--u)*526);font:400 calc(var(--u)*19) var(--mono);letter-spacing:.1em;color:#7C858C;white-space:nowrap}
+.t109-stamp b{font-weight:600;color:#C9CFC9}
+.t109-glow{position:absolute;top:calc(var(--u)*610);height:calc(var(--u)*130);border-radius:calc(var(--u)*65);background:var(--ok);filter:blur(calc(var(--u)*54));opacity:.42}
+.t109-pill{position:absolute;left:calc(var(--u)*130);top:calc(var(--u)*572);width:calc(var(--u)*820);height:calc(var(--u)*200);border-radius:calc(var(--u)*100);border:calc(var(--u)*3) solid #272E34;padding:calc(var(--u)*14);background:#07090B}
+.t109-cells{display:flex;gap:calc(var(--u)*5);height:100%;border-radius:calc(var(--u)*83);overflow:hidden}
+.t109-cells i{flex:1;background:#12171B}
+.t109-cells i.on{background:var(--ok)}
+.t109-cells i.hot{background:var(--alert)}
+.t109-line{position:absolute;left:0;right:0;top:calc(var(--u)*836);text-align:center;font:300 calc(var(--u)*50) var(--sans);letter-spacing:-.02em;color:#A3ABB0}
+.t109-foot{position:absolute;left:0;right:0;top:calc(var(--u)*986);text-align:center;font:400 calc(var(--u)*20) var(--mono);letter-spacing:.16em;color:#5F686F;white-space:nowrap}
+.t109-lead{position:absolute;left:calc(var(--u)*538.5);top:calc(var(--u)*773);width:calc(var(--u)*3);height:calc(var(--u)*55);background:var(--ok)}
+.t109-mark{position:absolute;border-radius:25%;overflow:hidden;box-shadow:0 0 calc(var(--u)*50) rgba(31,157,85,.35)}
+.t109-mark img{display:block;width:100%;height:100%}
+.t109-wm{position:absolute;left:0;right:0;text-align:center;font:600 calc(var(--u)*38) var(--sans);letter-spacing:-.02em}
+.t109-drop{position:absolute;top:calc(var(--u)*772);width:calc(var(--u)*3);height:calc(var(--u)*36);background:var(--alert)}
+.t109-card{position:absolute;left:calc(var(--u)*130);top:calc(var(--u)*806);width:calc(var(--u)*820);background:#10151A;border:calc(var(--u)*2) solid #272E34;border-radius:calc(var(--u)*36);padding:calc(var(--u)*22) calc(var(--u)*32) calc(var(--u)*26)}
+.t109-ct{display:flex;align-items:center;gap:calc(var(--u)*14);font:700 calc(var(--u)*32) var(--sans);letter-spacing:-.01em}
+.t109-ct:before{content:"";width:calc(var(--u)*14);height:calc(var(--u)*14);border-radius:50%;background:var(--alert);box-shadow:0 0 0 calc(var(--u)*6) rgba(255,90,78,.2);flex:none}
+.t109-ct span{margin-left:auto;font:400 calc(var(--u)*20) var(--mono);color:#7C858C;letter-spacing:.04em}
+.t109-cm{font:400 calc(var(--u)*20) var(--mono);color:#8A9399;margin-top:calc(var(--u)*6)}
+.t109-acts{display:flex;gap:calc(var(--u)*14);margin-top:calc(var(--u)*18)}
+.t109-btn{position:relative;font:700 calc(var(--u)*24) var(--sans);border-radius:calc(var(--u)*100);padding:calc(var(--u)*14) calc(var(--u)*30);border:calc(var(--u)*2) solid #3B444B;white-space:nowrap}
+.t109-btn.p{background:var(--alert);border-color:var(--alert);color:#FDF7F4}
+.t109-tap{position:absolute;inset:calc(var(--u)*-11);border-radius:calc(var(--u)*100);border:calc(var(--u)*3) solid rgba(255,90,78,.55)}
+.t109-go{position:absolute;left:calc(var(--u)*230);top:calc(var(--u)*572);width:calc(var(--u)*620);height:calc(var(--u)*200);border-radius:calc(var(--u)*100);background:var(--ok);color:#07090B;font:700 calc(var(--u)*72) var(--sans);letter-spacing:-.03em;display:flex;align-items:center;justify-content:center}
+.t109-brand{position:absolute;left:0;right:0;top:calc(var(--u)*850);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*22);font:600 calc(var(--u)*44) var(--sans);letter-spacing:-.02em}
+.t109-brand img{display:block;width:calc(var(--u)*84);height:calc(var(--u)*84);border-radius:25%}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <a class="back" href="../index.html">← all themes</a>
+    <div class="kicker">Theme 109 · Hardware-ad grammar</div>
+    <h1>Fast Charge</h1>
+    <p class="dek">The fast-charging ad on an always-on display, retold as time to value. On an OLED-black frame a pill of 38 cells, one per dashboard, fills in charge green as sources connect, under ultra-light numerals that count what is being watched. Nothing moves but light: the screen wakes on the drop, the count climbs, and the first useful alert arrives on the lock screen.</p>
+  </div>
+  <div class="chips"><span class="chip">readability ●●●</span><span class="chip">trust ●●○</span><span class="chip">effort low</span></div>
+</div>
+
+<div class="grid">
+  <div class="cw"><div class="cell" id="t109-f1"><div class="t109-f"><div class="t109-clock" style="color:#5F686F">09:36</div><div class="t109-n" style="color:#59626A">0</div><div class="t109-cap" style="color:#6B747B">OF 38 DASHBOARDS WATCHED</div><div class="t109-pill"><div class="t109-cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="t109-line">38 dashboards. Nobody watching.</div><div class="t109-foot">CONNECT A SOURCE TO BEGIN</div></div></div>
+    <div class="lab"><b>1 · HOOK</b><span>0:00–0:08</span></div><p class="note"><b>Always-on and almost dark:</b> the frame sits at dim level, a giant 0 over an empty pill of 38 cells. Nothing animates for two bars except the clock’s colon; then the line fades up word by word.</p></div>
+  <div class="cw"><div class="cell" id="t109-f2"><div class="t109-f"><div class="t109-clock">09:36</div><div class="t109-n">3</div><div class="t109-cap"><svg viewBox="0 0 16 24" aria-hidden="true"><path d="M10 0 1 13h6l-2 11 10-14H9z" fill="#1F9D55"/></svg>OF 38 · <b>FIRST SOURCE CONNECTED</b></div><div class="t109-glow" style="left:calc(var(--u)*140);width:calc(var(--u)*90)"></div><div class="t109-pill"><div class="t109-cells"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="t109-lead"></div><div class="t109-mark" style="left:calc(var(--u)*490);top:calc(var(--u)*828);width:calc(var(--u)*100);height:calc(var(--u)*100)"><img src="../assets/brand/acme-mark.svg" alt="Acme"></div><div class="t109-wm" style="top:calc(var(--u)*944)">Acme Pulse</div></div></div>
+    <div class="lab"><b>2 · REVEAL</b><span>0:08 (drop)</span></div><p class="note"><b>The screen wakes on the drop:</b> brightness jumps in 0.18 s, the Acme mark docks under the pill like a phone on a charger, a green lead runs up into it and the first three cells light as the numeral rolls 0 → 3.</p></div>
+  <div class="cw"><div class="cell" id="t109-f3"><div class="t109-f"><div class="t109-clock">09:42</div><div class="t109-n">38</div><div class="t109-cap">OF 38 DASHBOARDS WATCHED</div><div class="t109-stamp" style="left:calc(var(--u)*150)"><b>09:36</b> FIRST SOURCE</div><div class="t109-stamp" style="right:calc(var(--u)*150)">ALL 38 <b>09:40</b></div><div class="t109-glow" style="left:calc(var(--u)*160);width:calc(var(--u)*760)"></div><div class="t109-pill"><div class="t109-cells"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="hot"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div><div class="t109-drop" style="left:calc(var(--u)*757.1)"></div><div class="t109-card"><div class="t109-ct">Checkout conversion −18%<span>09:42</span></div><div class="t109-cm">since 09:42 · after deploy #2231</div><div class="t109-acts"><span class="t109-btn p">Roll back<i class="t109-tap"></i></span><span class="t109-btn">Acknowledge</span></div></div></div></div>
+    <div class="lab"><b>3 · PROOF MOMENT</b><span>0:12–0:32</span></div><p class="note"><b>Four bursts to 38:</b> cells light on each bar downbeat as sources connect, the numeral rolls with them, 09:36 to 09:40. At 09:42 one cell turns coral and drops the first alert onto the lock screen; a tap ring presses Roll back.</p></div>
+  <div class="cw"><div class="cell" id="t109-f4"><div class="t109-f"><div class="t109-clock">09:42</div><div class="t109-n" style="top:calc(var(--u)*136);font-size:calc(var(--u)*150);line-height:1.04;letter-spacing:-.045em">Covered<br>in minutes.</div><div class="t109-cap" style="top:calc(var(--u)*488)">FROM FIRST SOURCE TO FIRST ALERT</div><div class="t109-glow" style="left:calc(var(--u)*270);width:calc(var(--u)*540)"></div><div class="t109-go">Start free</div><div class="t109-brand"><img src="../assets/brand/acme-mark.svg" alt="Acme">Acme Pulse</div><div class="t109-foot" style="color:#7C858C">EVERY METRIC. EVERY MINUTE.</div></div></div>
+    <div class="lab"><b>4 · CTA</b><span>0:36–0:45</span></div><p class="note"><b>The gauge becomes the button:</b> the gaps between cells close, the pill narrows and Start free fades up inside the green. “Covered in minutes.” sets where the numerals were; the clock still reads the story’s 09:42.</p></div>
+</div>
+
+<div class="kit">
+  <div class="panel"><h3>COMPONENT KIT</h3><ul><li><b>Always-on ground</b> — a flat near-black field (#07090B) held at dim always-on level through the hook; a small mono clock at the top is the only thing that is always lit</li><li><b>Coverage pill</b> — a stadium outline holding 38 cells, one per dashboard, that turn green as sources connect. It is a gauge inside the story (what is being watched), not a video progress bar</li><li><b>Giant numerals</b> — Manrope 200 at 380 px with tabular figures: the count of dashboards watched (0, 3, 38). Digits roll, they never cut</li><li><b>Charge puck</b> — the Acme mark docked under the pill with a short green lead running up into it; it lands on the drop like a phone on a charger</li><li><b>Setup clock</b> — two mono stamps over the pill (09:36 first source, 09:40 all 38) plus the screen clock: the story’s own minutes, not a benchmark</li><li><b>Lock-screen alert</b> — one cell turns coral and drops a hairline to a dark glass card: Checkout conversion −18%, since 09:42, after deploy #2231, with Roll back / Acknowledge</li></ul></div>
+  <div class="panel"><h3>MOTION · MUSIC</h3><ul><li><b>Wake</b> — the hook plays at always-on level (whole frame at 45 % over the black). At 0:08 it rises to 100 % in 0.18 s power1.out as the mark docks; a blurred green copy of the lit cells fades in to 35 % over one bar (sine.inOut), then breathes ±8 % every two bars. The camera never moves</li><li><b>Cell charge</b> — cells light in four bursts as four sources connect (3, 9, 12, 14 cells), each burst on a bar downbeat (every 2 s at 120 BPM); inside a burst cells stagger 0.04 s, opacity 0 → 1 and scaleY .6 → 1 over 0.25 s power2.out. The numerals roll per digit in the same 0.3 s (power2.out, tabular figures so nothing shifts)</li><li><b>Gauge to button</b> — at 0:36 the cell gaps close (5 → 0 px, 0.4 s power2.inOut), the pill narrows 820 → 620 px (power3.inOut 0.6 s) and Start free fades up inside it in 0.3 s. Music: a sub pulse on every beat, a sine tone that glides up a fifth across each burst and a two-note chime at 38; nothing else in the mix</li></ul></div>
+  <div class="panel"><h3>WHY / RISK · ADAPT IT</h3><p>Time to value is the hardest promise to film, because setup is boring and “fast” is a claim. The charging ad solved this long ago: one pill, one number, one colour, and the viewer does the maths. On a black frame the green fill is the only event, so 45 seconds need very few assets and almost no animation budget. The risk: any number next to a charging pill reads as a benchmark, so use only figures from your own story or ones you can prove, and never a comparison. The pill is a gauge inside the story (38 cells, one per dashboard), not a video progress bar; if it ever tracks the film’s running time it has become the thing the kit bans.</p><p><b>Adapt to your product:</b> Pick the one countable thing your product covers (repos, inboxes, stores, seats) and make each cell one of them. Put your real time to first value on the setup clock, in a unit you can prove, or leave the stamps out and let the count speak. The lock-screen card is your first useful moment: show the actual first thing a new user gets.</p><p><b>References:</b> <a href="https://en.wikipedia.org/wiki/Always-on_display">https://en.wikipedia.org/wiki/Always-on_display</a> (always-on display: time, battery and notifications on a sleeping screen, with only a few pixels lit) · <a href="https://en.wikipedia.org/wiki/Quick_Charge">https://en.wikipedia.org/wiki/Quick_Charge</a> (fast charging and its “x % in y minutes” vendor claims, the sentence this film borrows) · <a href="https://www.usb.org/usb-charger-pd">https://www.usb.org/usb-charger-pd</a> (USB Power Delivery, the standard behind most fast chargers)</p></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+{
+ "id": "110",
+ "slug": "homing-arrow",
+ "name": "Homing Arrow",
+ "category": "hardware-ad",
+ "summary": "The item-finder ad, retold as root-cause finding: one giant arrow, one distance that counts down in deploys, and a frame that floods green at “here”.",
+ "look": "One flat full-frame colour with no texture (a cold grey-blue that steps toward teal, then floods to the brand’s ok green, #1F9D55), one giant off-white rounded arrow, heavy Manrope 700 numerals anchored bottom-left at 300 px, mono captions, a row of haptic tick marks and off-white pills for the two actions.",
+ "components": [
+  {
+   "name": "Flat field",
+   "role": "one flat colour edge to edge, no gradient and no texture: grey-blue #586277, then #4A6A78, then a flood of ok green #1F9D55. The colour is the film’s only status light"
+  },
+  {
+   "name": "Giant arrow",
+   "role": "one off-white arrow with a 92 px round-capped stroke, fixed near the centre; only its rotation changes. Three ghosted copies in the hook say “no bearing yet”"
+  },
+  {
+   "name": "Distance readout",
+   "role": "bottom-left, huge and left-aligned: −18% in the hook, then 3 deploys away, then Here. One number and one short unit line, never a sentence"
+  },
+  {
+   "name": "Haptic ticks",
+   "role": "a row of short bars above the readout; their spacing closes each time the distance shrinks (one per bar, one per beat, a continuous roll), and every tick is a click in the mix"
+  },
+  {
+   "name": "Deploy trail",
+   "role": "a right-aligned mono list of the deploys between now and the cause (#2233 web, #2232 search, #2231 checkout-api) that collapses into one chip at the arrow’s tip"
+  },
+  {
+   "name": "Arrival actions",
+   "role": "at “here” the readout names deploy #2231 · 09:42 and two off-white pills appear on the green: Roll back (filled, tapped) and Acknowledge (outline)"
+  }
+ ],
+ "motion": [
+  {
+   "name": "Arrow turn",
+   "how": "the arrow rotates in steps, never continuously: 42° → 20° → 0° on the downbeats of bars 7, 9 and 11 (0:12, 0:16, 0:20), each turn power3.out 0.35 s with no overshoot, then a ±2° sine drift at 0.5 Hz so it feels hand-held. The trail list scrolls one row per step"
+  },
+  {
+   "name": "Distance roll and ticks",
+   "how": "the numeral rolls one digit per step (0.3 s power2.out, tabular figures) and the unit line crossfades in 0.2 s. Ticks fire one per bar at 3, one per beat at 2 and one per eighth at 1 (2 s, 0.5 s, 0.25 s at 120 BPM), each a dry woodblock click; at 0 the number hard-cuts to “Here.”"
+  },
+  {
+   "name": "Green flood",
+   "how": "the field steps #586277 → #4A6A78 → #3E7468 with each turn (0.4 s sine.inOut); at “here” a circle clip-path grows from the arrow’s tip to cover the frame in 0.5 s expo.out, in ok green #1F9D55. The ticks stop, one low thud and a held major chord land with the flood, and the pills rise 0.3 s later"
+  }
+ ],
+ "story": "Hook: the frame is a cold grey-blue; Checkout conversion reads −18% since 09:42 and three ghosted arrows waver between scattered deploys: “Where from?” Reveal: on the drop one arrow locks, bold and off-white, and Acme Pulse gives a distance: 3 deploys away. Proof: the arrow turns across #2233 web and #2232 search while the number counts 3, 2, 1 and the ticks close up; at deploy #2231 the frame floods green, the readout says “Here.” and a human taps Roll back. CTA: still on green, the arrow swings to point at Start free under “Straight to the cause.”",
+ "adapt": "Decide what distance means in your product (deploys, commits, hops, steps, pages, days) and count down in that unit, whole numbers only. Point the arrow at one real thing a user has to find (a cause, a file, an owner, a duplicate) and name it at “here”. Keep the two colours your own: any neutral that is clearly not your success colour, then your success colour once.",
+ "references": [
+  {
+   "url": "https://support.apple.com/en-us/109021",
+   "note": "finding a nearby item: follow the distance and direction on screen while the phone vibrates as you get closer",
+   "verified": true
+  },
+  {
+   "url": "https://support.apple.com/en-us/120373",
+   "note": "the same finder on a watch: the screen turns green when you are close and the distance keeps updating",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Ultra-wideband",
+   "note": "ultra-wideband ranging, the radio that makes a bearing and a distance possible",
+   "verified": true
+  }
+ ],
+ "fit": {
+  "readability": 3,
+  "trust": 3,
+  "effort": "low",
+  "risk": "With one arrow and one number, everything rides on the countdown being legible and true: if the product cannot actually name a cause, the green flood is an overclaim. Keep it away from radar: no sweep, no rings, no crosshair, and only one colour change in the whole film."
+ },
+ "best_for": [
+  "root-cause & debugging tools",
+  "incident response",
+  "search & discovery",
+  "developer tools"
+ ],
+ "file": "themes/110-homing-arrow.html"
+}

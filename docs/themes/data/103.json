@@ -1,0 +1,80 @@
+{
+ "id": "103",
+ "slug": "edge-light",
+ "name": "Edge Light",
+ "category": "hardware-ad",
+ "summary": "The teaser ad, retold for software: 38 dashboards are darkness, one teal rim of light finds the shape of Pulse and then the one metric that matters, and the lights only come on at the CTA.",
+ "look": "A near-black studio with a cool haze and fine grain, dashboard silhouettes one step above the background, a single teal rim light with a soft bloom and a thin lens streak, the Acme mark held at 10 % brightness until the last shot, ultra-light sans in small sizes with wide-tracked mono captions, and coral only where the one metric breaks.",
+ "components": [
+  {
+   "name": "Dark wall",
+   "role": "38 dashboard silhouettes (rows of 6, 7, 6 above the gap and 6, 7, 6 below) drawn one step above the background; each shows only the hairline edge the passing beam catches"
+  },
+  {
+   "name": "Light sweep",
+   "role": "a soft diagonal band at 12 % that crosses the wall; a tile’s edge opacity follows its distance from the beam’s centre line, so the light is seen only by what it touches"
+  },
+  {
+   "name": "Rim light",
+   "role": "four strokes on one path (26 px blurred bloom, 10 px glow, 3 px core and a faint cold kicker from the opposite corner) on a gradient that is hot at the top-left and gone by the far side, plus a thin horizontal lens streak at the hottest point"
+  },
+  {
+   "name": "Withheld mark",
+   "role": "the official Acme mark at 10 % brightness inside its own silhouette: a hint of the pulse line and nothing more until the CTA lights it in full colour"
+  },
+  {
+   "name": "Edge-lit metric",
+   "role": "the rim leaves the object as one flat teal line, turns coral where it drops at 09:42 and carries a thin 158 px −18%; no axes, no card"
+  },
+  {
+   "name": "Rim-lit actions",
+   "role": "two outline pills, Roll back in coral with a tap ring and Acknowledge barely lit; the only controls in the film"
+  }
+ ],
+ "motion": [
+  {
+   "name": "Orbiting key",
+   "how": "the rim gradient’s vector rotates around the object’s centre through 150° over four bars (8 s at 120 BPM, sine.inOut) while the bloom and the lens streak follow the hottest point; the object itself never moves"
+  },
+  {
+   "name": "Wall sweep",
+   "how": "the beam travels corner to corner in 4 s, linear; each tile’s edge goes .2→1→.2 opacity over 0.8 s (sine.inOut), delayed by its distance along the beam path, so 38 edges ripple once and fall dark again"
+  },
+  {
+   "name": "Blackout and lights-on",
+   "how": "at 0:08 picture and music cut to nothing for one beat (0.5 s), then the rim draws on from the top-left by stroke-dashoffset in 1.2 s (power2.out) over one held sub note; at the CTA the mark goes from 10 % to full brightness in 0.25 s (power1.in) with a 3-frame exposure flash and a relay click"
+  }
+ ],
+ "story": "Hook: a wall of 38 dashboards stands in the dark; a cold beam crosses it, catching edges and little else, and the question appears small in the gap. Reveal: blackout for one beat, then a teal rim of light draws the silhouette of one object and the name fades up: Acme Pulse. Proof: the same edge of light leaves the object as a single flat line, Checkout conversion, and turns coral where it drops −18% (since 09:42, after deploy #2231); two rim-lit pills appear and a human taps Roll back. CTA: the lights come on, the Acme mark is seen in full colour for the first time, “Only what matters comes to light.” and Start free.",
+ "adapt": "Decide what your viewer is in the dark about (38 dashboards, a full inbox, a backlog) and show it only as silhouettes. Let one light find your product’s outline first and its single most important number second, and keep your logo dark until the last shot. Budget about twenty words for the whole film; if the story needs more, this is the wrong theme.",
+ "references": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Backlighting_(lighting_design)",
+   "note": "backlight, also called rim light or kicker: a glowing edge that separates the subject from a dark background",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Low-key_lighting",
+   "note": "low-key lighting: often a single key light, with shadow used to bring out the subject’s contours",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Teaser_campaign",
+   "note": "the teaser: a short piece that shows only a little material, in cryptic hints (redirects to Teaser trailer)",
+   "verified": true
+  }
+ ],
+ "fit": {
+  "readability": 2,
+  "trust": 2,
+  "effort": "med",
+  "risk": "A teaser withholds, so it can end up saying nothing: by 0:12 the viewer needs one concrete fact, and the proof frame has to deliver it without help. Near-black gradients band and crush under social compression, so keep the haze, the grain and real mid-greys, and check the rim on a phone at half brightness."
+ },
+ "best_for": [
+  "pre-launch teasers",
+  "premium & enterprise launches",
+  "event openers",
+  "products with one hero metric"
+ ],
+ "file": "themes/103-edge-light.html"
+}

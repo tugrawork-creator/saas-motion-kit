@@ -1,0 +1,80 @@
+{
+ "id": "107",
+ "slug": "unboxing",
+ "name": "Unboxing",
+ "category": "hardware-ad",
+ "summary": "The unboxing film, retold for software: a kraft carton of 38 dashboards, a lid that lifts on the drop, and four trays that show what you get with Pulse, in the order you get it.",
+ "look": "Seen straight down: fibre-flecked kraft, a soft white board box, die-cut insets with inner shadows and an item resting in each; calm Instrument Serif printed on the board, tiny numbered mono labels in kraft brown, teal for what Pulse learns and coral only for the alert, the roll-back button and the pull tab.",
+ "components": [
+  {
+   "name": "Kraft carton",
+   "role": "the hook’s ground: grained kraft with a tape seam, a pull-to-open strip, printed handling marks and a white contents label that reads “38 dashboards · check daily”"
+  },
+  {
+   "name": "Lid",
+   "role": "a soft white board square that lifts towards the lens, going soft and throwing a wider, paler shadow as it rises; in the CTA it is back on the box and carries the lockup"
+  },
+  {
+   "name": "Tray inset",
+   "role": "a die-cut cavity with a two-layer inner shadow (dark at the top edge, a light lip at the bottom) and one item sitting 8 px below the board; the mark’s inset has a thumb notch"
+  },
+  {
+   "name": "Printed label",
+   "role": "15 px mono in kraft brown with a numbered ring (1 Connect your sources, 2 The first baseline, 3 The first alert, 4 Roll back · your call), printed on the board, never floating"
+  },
+  {
+   "name": "Roll-back button",
+   "role": "the one physical control in the box: a coral dome in its own round cut-out, pressed by a tap ring, with a small Acknowledge key in a slot beneath it"
+  },
+  {
+   "name": "Pull tab",
+   "role": "a coral ribbon tab that slides out from under the lid and carries the CTA, Start free"
+  }
+ ],
+ "motion": [
+  {
+   "name": "Lid lift",
+   "how": "at 0:06 the tear strip rips across the tape (one bar, linear); on the drop (0:08, 120 BPM) the kraft flaps snap open in 0.25 s (power4.out) and a white lid fills the frame, the film’s one colour event. The lid then lifts for a full bar, scale 1→1.16 with blur 0→6 px while its shadow grows from 12 px blur / 6 px offset at 32 % to 90 px / 48 px at 14 % (sine.in, 2 s), like a tight lid fighting the air, and slides up and right 900 px with a 6° turn in 0.5 s (power3.out)"
+  },
+  {
+   "name": "Tray descent",
+   "how": "every two bars (0:12, 0:16, 0:20, 0:24) the camera goes one layer down: the current tray scales 1→1.25 and blurs 0→8 px as it passes the lens (power2.in 0.6 s) while the next one settles from 0.92→1 (expo.out 0.7 s). Its inner shadow eases in over 0.4 s (sine.out) and its printed label fades up 0.3 s later (linear)"
+  },
+  {
+   "name": "Press and pull",
+   "how": "bar-14 downbeat (0:26): the tap ring lands and the dome sinks, scale 1→0.95 with its shadow halved in 0.08 s (power2.out), then recovers in 0.3 s (sine.out) with a soft mechanical click. In the CTA the coral tab slides out 118 px from under the lid in 0.5 s (power3.out) on the last downbeat. Music: felt piano and close paper foley, one board-on-board thud per tray"
+  }
+ ],
+ "story": "Hook: a taped kraft carton seen from above, “How many dashboards did you check today?” printed on it and a contents label that reads 38 dashboards, check daily, no instructions included. Reveal: on the drop the carton opens onto a soft white lid, which lifts slowly away; the Acme mark sits in its own die-cut inset: “Acme Pulse. You ship. Pulse watches.” Proof: the trays underneath, one at a time: connect your sources, the first baseline, the first alert (Checkout conversion −18% since 09:42, after deploy #2231) and a coral roll-back button that a human presses. CTA: the lid is back on with the four items laid out square beside it: “It’s all in the box.” and a coral pull tab, Start free.",
+ "adapt": "List what a new user really gets in their first session, in order, and give each thing its own tray: a connection, a first result, a first moment of value and the one decision that stays theirs. Make every item an object you could pick up (a chip, a card, a button), never a screenshot. Keep it to four or five items, and print a setup time on the box only if you have measured it.",
+ "references": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Unboxing",
+   "note": "unboxing: unpacking a product, especially high-tech gadgets, recorded on video and shared online",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Out-of-box_experience",
+   "note": "out-of-box experience: what a user meets first, including the initial configuration of hardware or software",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Knolling",
+   "note": "knolling (the link lands on the Tom Sachs article): loose objects set out at right angles so everything is visible at once, the CTA’s layout",
+   "verified": true
+  }
+ ],
+ "fit": {
+  "readability": 3,
+  "trust": 3,
+  "effort": "med",
+  "risk": "A box of UI cards turns into a feature grid seen from above: one item per tray, each something you could hold, and the trays must arrive one at a time. Inner shadows and paper grain need real care, because flat insets read as plain rounded rectangles."
+ },
+ "best_for": [
+  "self-serve & trial onboarding",
+  "developer tools with a quick start",
+  "first-run & setup stories",
+  "calm premium launch"
+ ],
+ "file": "themes/107-unboxing.html"
+}

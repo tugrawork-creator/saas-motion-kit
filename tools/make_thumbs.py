@@ -4,7 +4,7 @@ Usage:  python -m http.server 8766 --directory docs   (in another shell)
         python tools/make_thumbs.py --chrome "<path to chrome>" [--only 101 102]
 """
 import argparse, glob, json, os, subprocess, tempfile
-from PIL import Image, ImageChops
+from PIL import Image
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--chrome", required=True)
@@ -24,8 +24,8 @@ for f in sorted(glob.glob(os.path.join(root, "themes", "data", "*.json"))):
                     "--virtual-time-budget=4000", f"--screenshot={png}", url], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     im = Image.open(png).convert("RGB").resize((840, 204), Image.LANCZOS)
-    mask = ImageChops.difference(im, Image.new("RGB", im.size, (236, 235, 230))).convert("L").point(lambda p: 255 if p > 18 else 0)
-    bb = mask.getbbox()  # trim the empty sheet background under the cells
-    if bb: im = im.crop((0, bb[1], im.width, min(im.height, bb[3] + 2)))
+    cell = round((im.width - 3 * 22 * im.width / 1400) / 4)  # four square cells, 22 px gaps on the 1400 px grid
+    im = im.crop((0, 0, im.width, min(im.height, cell + 1)))  # the grid sits at y=0 (docs/_thumb.html); no colour trim,
+    # which used to cut sheets with a light ground short
     im.save(os.path.join(out, d["id"] + ".jpg"), quality=84)
     print(d["id"], d["name"])

@@ -1,0 +1,80 @@
+{
+ "id": "108",
+ "slug": "handoff",
+ "name": "Handoff",
+ "category": "hardware-ad",
+ "summary": "The ecosystem ad, retold for software: the anomaly leaves the wall dashboard and travels one clean arc through chat to the phone, where a human taps Roll back.",
+ "look": "A light pastel aurora ground (lavender, peach, mint, sky), three blank rounded slabs at three scales with no notches or logos, Instrument Serif headlines set left with one italic teal phrase, a single teal arc as the through-line, and coral only for the travelling anomaly and its buttons.",
+ "components": [
+  {
+   "name": "Aurora ground",
+   "role": "four soft radial washes (lavender, peach, mint, sky) on warm off-white; they drift a few pixels per bar so the studio never looks frozen"
+  },
+  {
+   "name": "Slab trio",
+   "role": "three generic rounded slabs (wall, window, pocket) with a thin pale bezel and a soft violet shadow; no notch, camera, stand or logo, so they read as any device"
+  },
+  {
+   "name": "Handoff arc",
+   "role": "one continuous teal line (5 px, round caps) threaded through all three slabs; dashed where the alert has not travelled yet, solid where it has"
+  },
+  {
+   "name": "Travelling token",
+   "role": "a coral dot with a soft ring and a −18% capsule; it is the anomaly itself, riding the arc from the hot tile to the Roll back button"
+  },
+  {
+   "name": "Native alert cards",
+   "role": "the same alert re-set for each surface: a coral tile on the wall, a Pulse message in #checkout, a full card with Roll back / Acknowledge on the phone"
+  },
+  {
+   "name": "Station markers",
+   "role": "numbered ink badges with a mono caption at each landing (1 spotted, 2 posted, 3 in your hand), so the route reads with the sound off"
+  }
+ ],
+ "motion": [
+  {
+   "name": "Arc ride",
+   "how": "the arc draws by stroke-dashoffset while the token follows the same path (motion path, auto-rotate off); each hop takes one bar (2 s at 120 BPM), power2.inOut, leaving on a downbeat so every landing is on a downbeat too"
+  },
+  {
+   "name": "Slab wake",
+   "how": "the receiving screen goes from asleep (ink) to lit in 0.25 s power1.out exactly as the token touches its bezel; the slab lifts 10 px and its shadow deepens (power2.out 0.3 s), then settles over one beat (sine.inOut), with no overshoot"
+  },
+  {
+   "name": "Arc-riding camera",
+   "how": "one move, no cuts in the proof: the scene wrapper pans and scales .8 → 1.35 so the token stays in the centre third, sine.inOut across bars 7–14 (0:12–0:28); the wall starts large and ends small, the phone starts small and ends cropped by the frame. Music: one soft pluck per landing rising C4, E4, G4, and the tap resolves on C5"
+  }
+ ],
+ "story": "Hook: at 09:42 one of 38 tiles on the wall dashboard turns coral while the phone that matters is asleep in a pocket; a dashed arc shows the route nobody walks: “The drop is here. You’re not.” Reveal: on the drop a chat slab slides in between them, the arc turns teal and the coral token lifts off the wall: Acme Pulse, “Pulse carries it to you.” Proof: the camera rides the arc as the alert is spotted on the wall, posted in #checkout and lands on the phone as Checkout conversion −18% (since 09:42, after deploy #2231); a human taps Roll back. CTA: the arc sweeps past all three slabs into a coral Start free: “You ship. Pulse finds you.”",
+ "adapt": "List the surfaces your product really reaches (dashboard, chat, email, phone, pager, CLI) and thread only those on the arc, in the order your alert travels. Re-set the message natively for each one instead of pasting the same card three times. If one integration matters most, make it the middle slab and hold on it for a bar.",
+ "references": [
+  {
+   "url": "https://support.apple.com/en-us/102426",
+   "note": "Handoff: begin a task on one device and pick it up on another nearby, the continuity this film borrows",
+   "verified": true
+  },
+  {
+   "url": "https://support.google.com/android/answer/9286773",
+   "note": "Quick Share: send something to a nearby device, the same grammar from another ecosystem",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Quick_Share",
+   "note": "background on cross-device sharing between phones, laptops and desktops",
+   "verified": true
+  }
+ ],
+ "fit": {
+  "readability": 2,
+  "trust": 3,
+  "effort": "med",
+  "risk": "Three devices in a square frame get small fast, and a lineup of slabs can read as someone else’s hardware ad: keep them blank and generic, let only one screen be legible per shot, and never break the arc, or the story stops being continuity."
+ },
+ "best_for": [
+  "integrations & ecosystems",
+  "alerting & on-call",
+  "cross-device products",
+  "workflow automation"
+ ],
+ "file": "themes/108-handoff.html"
+}

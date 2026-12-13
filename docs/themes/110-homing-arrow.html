@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>110 · Homing Arrow — saas-motion-kit</title>
+<link rel="stylesheet" href="../assets/brand/acme.css">
+<style>
+/* ===== SHARED SHEET CHROME — do not edit (every theme sheet looks alike) ===== */
+*{box-sizing:border-box;margin:0}
+body{background:#ECEBE6;color:var(--ink);font-family:var(--sans);padding:32px 40px 64px}
+.top{max-width:1400px;margin:0 auto 22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end}
+.back{font:500 13px var(--mono);color:var(--brand-deep);text-decoration:none;display:inline-block;margin-bottom:10px}
+.kicker{font:500 12px var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:400;font-size:46px;letter-spacing:-.01em;line-height:1.05;margin-top:4px}
+.dek{max-width:780px;color:#33415C;font-size:16px;line-height:1.55;margin-top:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font:500 12px var(--mono);border-radius:100px;padding:6px 12px;background:#fff;border:1px solid var(--line);color:var(--ink)}
+.grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}} @media(max-width:640px){.grid{grid-template-columns:1fr} body{padding:16px}}
+.cw{display:flex;flex-direction:column;gap:8px}
+.cell{aspect-ratio:1/1;container-type:inline-size;position:relative;overflow:hidden;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);--u:calc(100cqw/1080)}
+.lab{display:flex;justify-content:space-between;font:500 11.5px var(--mono);color:var(--muted);letter-spacing:.06em}
+.lab b{color:var(--ink)}
+.note{font-size:13.5px;line-height:1.5;color:#33415C} .note b{color:var(--ink)}
+.kit{max-width:1400px;margin:26px auto 0;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
+@media(max-width:1000px){.kit{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:12px;padding:18px 20px;box-shadow:0 1px 2px rgba(14,23,38,.05)}
+.panel h3{font:600 11.5px var(--mono);letter-spacing:.14em;color:var(--muted);margin-bottom:10px}
+.panel ul{padding-left:18px;font-size:14px;line-height:1.55;color:#33415C} .panel li{margin:3px 0} .panel li b{color:var(--ink)}
+.panel p{font-size:14px;line-height:1.55;color:#33415C} .panel p+p{margin-top:8px}
+.panel a{color:var(--brand-deep);word-break:break-all}
+/* ===== THEME CSS BELOW — prefix every class with .tNNN- (NNN = theme number) ===== */
+/* ===== THEME CSS — t110 ===== */
+.t110-f{position:absolute;inset:0;overflow:hidden;color:#F4F3EE;font-family:var(--sans)}
+.t110-svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.t110-top{position:absolute;left:calc(var(--u)*80);top:calc(var(--u)*70)}
+.t110-cap{font:600 calc(var(--u)*21) var(--mono);letter-spacing:.14em;opacity:.82;white-space:nowrap}
+.t110-ttl{font:700 calc(var(--u)*44) var(--sans);line-height:1.14;letter-spacing:-.025em;margin-top:calc(var(--u)*10);white-space:nowrap}
+.t110-ttl i{display:inline-block;width:calc(var(--u)*18);height:calc(var(--u)*18);border-radius:50%;background:var(--alert);margin-right:calc(var(--u)*14);vertical-align:calc(var(--u)*4)}
+.t110-brand{display:flex;align-items:center;gap:calc(var(--u)*18);font:700 calc(var(--u)*42) var(--sans);letter-spacing:-.03em;margin-bottom:calc(var(--u)*18)}
+.t110-brand img{display:block;width:calc(var(--u)*66);height:calc(var(--u)*66);border-radius:25%;box-shadow:0 0 0 calc(var(--u)*3) rgba(244,243,238,.9)}
+.t110-read{position:absolute;left:calc(var(--u)*80);bottom:calc(var(--u)*62)}
+.t110-num{font:700 calc(var(--u)*300) var(--sans);line-height:.82;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin-left:calc(var(--u)*-14);white-space:nowrap}
+.t110-unit{font:700 calc(var(--u)*58) var(--sans);line-height:1.1;letter-spacing:-.03em;margin-top:calc(var(--u)*16);white-space:nowrap}
+.t110-sub{font:600 calc(var(--u)*21) var(--mono);letter-spacing:.12em;opacity:.82;margin-top:calc(var(--u)*16);white-space:nowrap}
+.t110-ticks{position:absolute;left:calc(var(--u)*80);display:flex;align-items:center}
+.t110-ticks i{width:calc(var(--u)*5);height:calc(var(--u)*30);border-radius:calc(var(--u)*3);background:#F4F3EE;opacity:.85;flex:none}
+.t110-ticks span{font:600 calc(var(--u)*17) var(--mono);letter-spacing:.14em;opacity:.75;margin-left:calc(var(--u)*20);white-space:nowrap}
+.t110-trail{position:absolute;right:calc(var(--u)*70);top:calc(var(--u)*70);text-align:right;font:600 calc(var(--u)*22) var(--mono);line-height:1.85;white-space:nowrap}
+.t110-trail div{opacity:.55}
+.t110-trail div.to{opacity:1}
+.t110-trail b{display:inline-block;min-width:calc(var(--u)*34);margin-left:calc(var(--u)*14);padding:0 calc(var(--u)*8);border-radius:calc(var(--u)*8);background:rgba(244,243,238,.18);text-align:center;font-weight:600}
+.t110-trail div.to b{background:#F4F3EE;color:#22323C}
+.t110-way{position:absolute;font:600 calc(var(--u)*20) var(--mono);padding:calc(var(--u)*9) calc(var(--u)*18);border-radius:calc(var(--u)*100);border:calc(var(--u)*2) solid rgba(244,243,238,.38);color:rgba(244,243,238,.78);white-space:nowrap}
+.t110-chip{position:absolute;transform:translateX(-50%);background:#F4F3EE;color:#0E1726;font:600 calc(var(--u)*24) var(--mono);padding:calc(var(--u)*14) calc(var(--u)*26);border-radius:calc(var(--u)*100);white-space:nowrap}
+.t110-acts{display:flex;gap:calc(var(--u)*16);margin-top:calc(var(--u)*30)}
+.t110-btn{position:relative;font:700 calc(var(--u)*30) var(--sans);padding:calc(var(--u)*19) calc(var(--u)*40);border-radius:calc(var(--u)*100);border:calc(var(--u)*3) solid #F4F3EE;white-space:nowrap}
+.t110-btn.p{background:#F4F3EE;color:#0E1726}
+.t110-tap{position:absolute;inset:calc(var(--u)*-13);border-radius:calc(var(--u)*100);border:calc(var(--u)*3) solid rgba(244,243,238,.6)}
+.t110-cta{display:inline-block;font:700 calc(var(--u)*40) var(--sans);background:#F4F3EE;color:#0E1726;padding:calc(var(--u)*26) calc(var(--u)*58);border-radius:calc(var(--u)*100);margin-top:calc(var(--u)*38);white-space:nowrap}
+
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <a class="back" href="../index.html">← all themes</a>
+    <div class="kicker">Theme 110 · Hardware-ad grammar</div>
+    <h1>Homing Arrow</h1>
+    <p class="dek">The item-finder ad, retold as root-cause finding. One flat colour fills the frame, one giant rounded arrow turns across recent deploys, and one number counts down the distance to the cause: three deploys away, two, one. At the moment of “here” the whole frame floods green and the arrow rests on deploy #2231.</p>
+  </div>
+  <div class="chips"><span class="chip">readability ●●●</span><span class="chip">trust ●●●</span><span class="chip">effort low</span></div>
+</div>
+
+<div class="grid">
+  <div class="cw"><div class="cell" id="t110-f1"><div class="t110-f" style="background:#586277"><svg class="t110-svg" viewBox="0 0 1080 1080" aria-hidden="true"><g transform="translate(700 492) rotate(-90) scale(0.62) translate(0 -230)" opacity="0.17"><path d="M0 230V-230M-190 -40L0 -230L190 -40" fill="none" stroke="#F4F3EE" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(700 492) rotate(90) scale(0.62) translate(0 -230)" opacity="0.17"><path d="M0 230V-230M-190 -40L0 -230L190 -40" fill="none" stroke="#F4F3EE" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(700 492) rotate(0) scale(0.62) translate(0 -230)" opacity="0.27"><path d="M0 230V-230M-190 -40L0 -230L190 -40" fill="none" stroke="#F4F3EE" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div class="t110-top"><div class="t110-cap">SOMETHING MOVED</div><div class="t110-ttl"><i></i>Checkout conversion</div></div><div class="t110-way" style="left:calc(var(--u)*800);top:calc(var(--u)*84)">#2233 web</div><div class="t110-way" style="left:calc(var(--u)*850);top:calc(var(--u)*690)">#2232 search</div><div class="t110-way" style="left:calc(var(--u)*96);top:calc(var(--u)*300)">#2231 checkout-api</div><div class="t110-way" style="left:calc(var(--u)*96);top:calc(var(--u)*412)">#2230 auth</div><div class="t110-cap" style="position:absolute;left:calc(var(--u)*80);top:calc(var(--u)*556);font-size:calc(var(--u)*17)">HAPTIC · 1 TICK / BAR</div><div class="t110-ticks" style="top:calc(var(--u)*590);gap:calc(var(--u)*104)"><i></i><i></i><i></i><i></i></div><div class="t110-read"><div class="t110-num">−18%</div><div class="t110-unit">Where from?</div><div class="t110-sub">SINCE 09:42 · 38 DASHBOARDS TO CHECK</div></div></div></div>
+    <div class="lab"><b>1 · HOOK</b><span>0:00–0:08</span></div><p class="note"><b>No bearing yet:</b> on a cold grey-blue field three ghosted arrows swing between deploys and never settle; the ticks come one per bar. −18% sits bottom-left where the distance will be, and “Where from?” lands on bar 4.</p></div>
+  <div class="cw"><div class="cell" id="t110-f2"><div class="t110-f" style="background:#4A6A78"><svg class="t110-svg" viewBox="0 0 1080 1080" aria-hidden="true"><g transform="translate(652 452) rotate(42) scale(1)" opacity="1"><path d="M0 230V-230M-190 -40L0 -230L190 -40" fill="none" stroke="#F4F3EE" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div class="t110-top"><div class="t110-brand"><img src="../assets/brand/acme-mark.svg" alt="Acme">Acme Pulse</div><div class="t110-cap">FINDING THE CAUSE OF −18%</div></div><div class="t110-trail"><div>#2233 web<b>1</b></div><div>#2232 search<b>2</b></div><div class="to">#2231 checkout-api<b>3</b></div></div><div class="t110-cap" style="position:absolute;left:calc(var(--u)*80);top:calc(var(--u)*556);font-size:calc(var(--u)*17)">HAPTIC · 1 TICK / BEAT</div><div class="t110-ticks" style="top:calc(var(--u)*590);gap:calc(var(--u)*40)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="t110-read"><div class="t110-num">3</div><div class="t110-unit">deploys away</div><div class="t110-sub">TURNING TOWARD CHECKOUT-API</div></div></div></div>
+    <div class="lab"><b>2 · REVEAL</b><span>0:08 (drop)</span></div><p class="note"><b>One arrow locks on the drop:</b> the ghosts collapse into a single off-white arrow (power3.out 0.35 s), the field warms one step, the trail of three deploys lists top-right and the readout becomes 3 deploys away.</p></div>
+  <div class="cw"><div class="cell" id="t110-f3"><div class="t110-f" style="background:var(--ok)"><svg class="t110-svg" viewBox="0 0 1080 1080" aria-hidden="true"><g transform="translate(800 446) rotate(0) scale(0.85)" opacity="1"><path d="M0 230V-230M-190 -40L0 -230L190 -40" fill="none" stroke="#F4F3EE" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div class="t110-top"><div class="t110-cap">CAUSE FOUND</div><div class="t110-ttl">Checkout conversion<br>−18% since 09:42</div></div><div class="t110-chip" style="left:calc(var(--u)*800);top:calc(var(--u)*112)">#2231 · checkout-api</div><div class="t110-cap" style="position:absolute;left:calc(var(--u)*80);top:calc(var(--u)*556);font-size:calc(var(--u)*17)">HAPTIC · CONTINUOUS</div><div class="t110-ticks" style="top:calc(var(--u)*590);gap:calc(var(--u)*9)"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="t110-read"><div class="t110-num" style="font-size:calc(var(--u)*236)">Here.</div><div class="t110-unit" style="font-size:calc(var(--u)*52)">deploy #2231 · 09:42</div><div class="t110-acts"><span class="t110-btn p">Roll back<i class="t110-tap"></i></span><span class="t110-btn">Acknowledge</span></div></div></div></div>
+    <div class="lab"><b>3 · PROOF MOMENT</b><span>0:12–0:32</span></div><p class="note"><b>3, 2, 1, here:</b> the arrow turns one step every two bars while the ticks close up into a roll; at deploy #2231 green floods out from the arrow’s tip, the number cuts to “Here.” and a tap ring presses Roll back.</p></div>
+  <div class="cw"><div class="cell" id="t110-f4"><div class="t110-f" style="background:var(--ok)"><svg class="t110-svg" viewBox="0 0 1080 1080" aria-hidden="true"><g transform="translate(772 330) rotate(225) scale(0.8)" opacity="1"><path d="M0 230V-230M-190 -40L0 -230L190 -40" fill="none" stroke="#F4F3EE" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div class="t110-top"><div class="t110-brand"><img src="../assets/brand/acme-mark.svg" alt="Acme">Acme Pulse</div></div><div class="t110-read"><div class="t110-num" style="font-size:calc(var(--u)*108);line-height:1;letter-spacing:-.045em;margin-left:calc(var(--u)*-4)">Straight to<br>the cause.</div><div class="t110-cta">Start free</div><div class="t110-sub" style="margin-top:calc(var(--u)*34)">EVERY METRIC. EVERY MINUTE.</div></div></div></div>
+    <div class="lab"><b>4 · CTA</b><span>0:36–0:45</span></div><p class="note"><b>The arrow points at the button:</b> still on green, it swings round in one move (power3.inOut 0.6 s) to aim at Start free. “Straight to the cause.” sets left, one line per bar.</p></div>
+</div>
+
+<div class="kit">
+  <div class="panel"><h3>COMPONENT KIT</h3><ul><li><b>Flat field</b> — one flat colour edge to edge, no gradient and no texture: grey-blue #586277, then #4A6A78, then a flood of ok green #1F9D55. The colour is the film’s only status light</li><li><b>Giant arrow</b> — one off-white arrow with a 92 px round-capped stroke, fixed near the centre; only its rotation changes. Three ghosted copies in the hook say “no bearing yet”</li><li><b>Distance readout</b> — bottom-left, huge and left-aligned: −18% in the hook, then 3 deploys away, then Here. One number and one short unit line, never a sentence</li><li><b>Haptic ticks</b> — a row of short bars above the readout; their spacing closes each time the distance shrinks (one per bar, one per beat, a continuous roll), and every tick is a click in the mix</li><li><b>Deploy trail</b> — a right-aligned mono list of the deploys between now and the cause (#2233 web, #2232 search, #2231 checkout-api) that collapses into one chip at the arrow’s tip</li><li><b>Arrival actions</b> — at “here” the readout names deploy #2231 · 09:42 and two off-white pills appear on the green: Roll back (filled, tapped) and Acknowledge (outline)</li></ul></div>
+  <div class="panel"><h3>MOTION · MUSIC</h3><ul><li><b>Arrow turn</b> — the arrow rotates in steps, never continuously: 42° → 20° → 0° on the downbeats of bars 7, 9 and 11 (0:12, 0:16, 0:20), each turn power3.out 0.35 s with no overshoot, then a ±2° sine drift at 0.5 Hz so it feels hand-held. The trail list scrolls one row per step</li><li><b>Distance roll and ticks</b> — the numeral rolls one digit per step (0.3 s power2.out, tabular figures) and the unit line crossfades in 0.2 s. Ticks fire one per bar at 3, one per beat at 2 and one per eighth at 1 (2 s, 0.5 s, 0.25 s at 120 BPM), each a dry woodblock click; at 0 the number hard-cuts to “Here.”</li><li><b>Green flood</b> — the field steps #586277 → #4A6A78 → #3E7468 with each turn (0.4 s sine.inOut); at “here” a circle clip-path grows from the arrow’s tip to cover the frame in 0.5 s expo.out, in ok green #1F9D55. The ticks stop, one low thud and a held major chord land with the flood, and the pills rise 0.3 s later</li></ul></div>
+  <div class="panel"><h3>WHY / RISK · ADAPT IT</h3><p>Root-cause analysis is usually drawn as a service graph nobody can read at film speed. The finder interface does the opposite: it throws away the map and keeps a bearing and a distance, and everyone who has looked for their keys knows how it ends. The colour change does the work of a headline, so the proof needs almost no words. The risk: with one arrow and one number, everything rides on the countdown being legible and true, and if the product cannot actually name a cause the green flood is an overclaim. Keep it away from radar: no sweep, no rings, no crosshair, and only one colour change in the whole film.</p><p><b>Adapt to your product:</b> Decide what distance means in your product (deploys, commits, hops, steps, pages, days) and count down in that unit, whole numbers only. Point the arrow at one real thing a user has to find (a cause, a file, an owner, a duplicate) and name it at “here”. Keep the two colours your own: any neutral that is clearly not your success colour, then your success colour once.</p><p><b>References:</b> <a href="https://support.apple.com/en-us/109021">https://support.apple.com/en-us/109021</a> (finding a nearby item: follow the distance and direction on screen while the phone vibrates as you get closer) · <a href="https://support.apple.com/en-us/120373">https://support.apple.com/en-us/120373</a> (the same finder on a watch: the screen turns green when you are close and the distance keeps updating) · <a href="https://en.wikipedia.org/wiki/Ultra-wideband">https://en.wikipedia.org/wiki/Ultra-wideband</a> (ultra-wideband ranging, the radio that makes a bearing and a distance possible)</p></div>
+</div>
+</body>
+</html>

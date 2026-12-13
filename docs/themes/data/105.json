@@ -1,0 +1,80 @@
+{
+ "id": "105",
+ "slug": "colourways",
+ "name": "Colourways",
+ "category": "hardware-ad",
+ "summary": "The “now in five colours” lineup ad, retold for software: one Pulse tile that never moves, five team finishes that flood the frame on hard cuts, and coral exactly once.",
+ "look": "Flat, saturated full-frame colour floods (teal, amber, cobalt, green, coral) after a hook in dull beige; one device-like tile dead centre with a tinted shell and a paper screen that is identical in every finish; giant tight Manrope 800 with a full stop after every name; a strip of five swatches as the only chrome.",
+ "components": [
+  {
+   "name": "Pulse tile",
+   "role": "the one object: a 480 × 580 px slab, dead centre in every shot, with a shell tinted one shade darker than the flood and a paper screen whose layout never changes"
+  },
+  {
+   "name": "Flood",
+   "role": "the whole frame in one flat colour per finish (teal Product, amber Growth, cobalt Support, green Finance, coral On-call): no gradient, no horizon, only a soft contact shadow under the tile"
+  },
+  {
+   "name": "Finish name",
+   "role": "one word and a full stop in Manrope 800 at 156 px, top left: “On-call.” is the only headline the proof needs"
+  },
+  {
+   "name": "Swatch strip",
+   "role": "five swatches along the bottom, one per finish, the current one ringed; it doubles as the edit map (two bars each)"
+  },
+  {
+   "name": "Beige wall",
+   "role": "38 identical greige tiles in rows of ten, each with a different grey squiggle: the hook’s “every dashboard looks the same”"
+  },
+  {
+   "name": "Lineup shot",
+   "role": "all five tiles side by side on five vertical bands, the end card of every colour ad, above a paper block with the lockup and Start free"
+  }
+ ],
+ "motion": [
+  {
+   "name": "Flood cut",
+   "how": "every two bars (4 s at 120 BPM: 0:12, 0:16, 0:20, 0:24, 0:28) flood, shell tint and name swap in a single frame, with no tween; the tile lives on a layer above the cut and is never re-rendered, so it stays registered to the pixel. Its only reaction is a settle, scale 1.03→1 in 0.3 s (expo.out), while the contact shadow tightens"
+  },
+  {
+   "name": "Name stamp",
+   "how": "one beat (0.5 s) after each cut the finish name rises 40 px out of a clip mask in 0.35 s (power4.out); odd finishes come from below, even ones from the left, and none of them exits: the next cut removes it"
+  },
+  {
+   "name": "Lineup rack",
+   "how": "at 0:36 five bands wipe in left to right, one per beat: scaleX 0→1 from the left edge in 0.25 s (power3.out), each tile rising 30 px an eighth note later (expo.out 0.4 s). On the next bar the bands close up to 55 % height (sine.inOut 0.6 s) and uncover the paper lockup. Music: one bass note per finish, climbing C–D–E–G–A, with a rimshot on every cut"
+  }
+ ],
+ "story": "Hook: 38 identical beige tiles fill a beige frame under “How many dashboards did you check today?”, and the finish is named “Beige.” Reveal: a hard cut to a full teal flood on the drop; one Pulse tile stands dead centre with the Acme mark on its screen: “You ship. Pulse watches.”, now in five finishes. Proof: the frame cuts every two bars through Product, Growth, Support and Finance, the tile never moving while each team’s metric stays calm; the fifth finish, On-call, floods coral: Checkout conversion −18% since 09:42, after deploy #2231, and a human taps Roll back. CTA: the lineup shot, all five tiles side by side with the dip recovered: “One Pulse. Every team.” and a coral Start free.",
+ "adapt": "Pick three to five finishes that are real in your product: teams, roles, plans, regions or states. Never use decorative colours. Keep one screen layout for all of them and change a single line per finish, the one that team cares about. Save your alert colour for exactly one finish and put the human decision there. If your brand owns one colour, make it the reveal flood and let the others be its neighbours.",
+ "references": [
+  {
+   "url": "https://en.wikipedia.org/wiki/IMac_G3",
+   "note": "iMac G3, January 1999: the same computer in five colours (blueberry, strawberry, tangerine, grape, lime), the lineup this film borrows",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Match_cut",
+   "note": "match cut and graphic match: shape and composition held across a cut; here the object never moves and only the colour changes",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Cut_(transition)",
+   "note": "the cut, an abrupt transition with nothing in between: the only transition this film uses",
+   "verified": true
+  }
+ ],
+ "fit": {
+  "readability": 3,
+  "trust": 2,
+  "effort": "low",
+  "risk": "If the tile moves even a pixel between cuts the film turns into a slideshow, and if the finishes mean nothing it is only decoration: each colour has to be a real team or state, and coral may appear exactly once."
+ },
+ "best_for": [
+  "multi-team platforms",
+  "role-based products",
+  "plan or tier launches",
+  "short social cutdowns"
+ ],
+ "file": "themes/105-colourways.html"
+}

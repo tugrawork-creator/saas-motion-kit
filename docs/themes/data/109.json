@@ -1,0 +1,80 @@
+{
+ "id": "109",
+ "slug": "fast-charge",
+ "name": "Fast Charge",
+ "category": "hardware-ad",
+ "summary": "The charging ad, retold as time to value: an OLED-black always-on screen, a pill of 38 cells that fills as sources connect, and the first alert minutes later.",
+ "look": "A near-black always-on display (#07090B, never pure black), one charge green (the brand’s ok token, #1F9D55), ultra-light Manrope 200 numerals at 380 px with tabular figures, wide-tracked mono captions, a stadium pill cut into 38 cells, and a single coral cell and card for the anomaly.",
+ "components": [
+  {
+   "name": "Always-on ground",
+   "role": "a flat near-black field (#07090B) held at dim always-on level through the hook; a small mono clock at the top is the only thing that is always lit"
+  },
+  {
+   "name": "Coverage pill",
+   "role": "a stadium outline holding 38 cells, one per dashboard, that turn green as sources connect. It is a gauge inside the story (what is being watched), not a video progress bar"
+  },
+  {
+   "name": "Giant numerals",
+   "role": "Manrope 200 at 380 px with tabular figures: the count of dashboards watched (0, 3, 38). Digits roll, they never cut"
+  },
+  {
+   "name": "Charge puck",
+   "role": "the Acme mark docked under the pill with a short green lead running up into it; it lands on the drop like a phone on a charger"
+  },
+  {
+   "name": "Setup clock",
+   "role": "two mono stamps over the pill (09:36 first source, 09:40 all 38) plus the screen clock: the story’s own minutes, not a benchmark"
+  },
+  {
+   "name": "Lock-screen alert",
+   "role": "one cell turns coral and drops a hairline to a dark glass card: Checkout conversion −18%, since 09:42, after deploy #2231, with Roll back / Acknowledge"
+  }
+ ],
+ "motion": [
+  {
+   "name": "Wake",
+   "how": "the hook plays at always-on level (whole frame at 45 % over the black). At 0:08 it rises to 100 % in 0.18 s power1.out as the mark docks; a blurred green copy of the lit cells fades in to 35 % over one bar (sine.inOut), then breathes ±8 % every two bars. The camera never moves"
+  },
+  {
+   "name": "Cell charge",
+   "how": "cells light in four bursts as four sources connect (3, 9, 12, 14 cells), each burst on a bar downbeat (every 2 s at 120 BPM); inside a burst cells stagger 0.04 s, opacity 0 → 1 and scaleY .6 → 1 over 0.25 s power2.out. The numerals roll per digit in the same 0.3 s (power2.out, tabular figures so nothing shifts)"
+  },
+  {
+   "name": "Gauge to button",
+   "how": "at 0:36 the cell gaps close (5 → 0 px, 0.4 s power2.inOut), the pill narrows 820 → 620 px (power3.inOut 0.6 s) and Start free fades up inside it in 0.3 s. Music: a sub pulse on every beat, a sine tone that glides up a fifth across each burst and a two-note chime at 38; nothing else in the mix"
+  }
+ ],
+ "story": "Hook: 09:36 on an always-on screen: a giant dim 0, an empty pill of 38 cells and one line, “38 dashboards. Nobody watching.” Reveal: on the drop the screen wakes, the Acme mark docks under the pill like a charger and the first three cells turn green: first source connected. Proof: the count rolls to 38 as four sources connect, 09:36 to 09:40; at 09:42 one cell turns coral and the first alert lands on the lock screen: Checkout conversion −18%, since 09:42, after deploy #2231, and a human taps Roll back. CTA: the full pill closes its gaps and becomes the green Start free button under “Covered in minutes.”",
+ "adapt": "Pick the one countable thing your product covers (repos, inboxes, stores, seats) and make each cell one of them. Put your real time to first value on the setup clock, in a unit you can prove, or leave the stamps out and let the count speak. The lock-screen card is your first useful moment: show the actual first thing a new user gets.",
+ "references": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Always-on_display",
+   "note": "always-on display: time, battery and notifications on a sleeping screen, with only a few pixels lit",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Quick_Charge",
+   "note": "fast charging and its “x % in y minutes” vendor claims, the sentence this film borrows",
+   "verified": true
+  },
+  {
+   "url": "https://www.usb.org/usb-charger-pd",
+   "note": "USB Power Delivery, the standard behind most fast chargers",
+   "verified": true
+  }
+ ],
+ "fit": {
+  "readability": 3,
+  "trust": 2,
+  "effort": "low",
+  "risk": "Any number next to a charging pill reads as a benchmark: use only figures from your own story or ones you can prove, and never a comparison. The pill is a gauge inside the story (38 cells, one per dashboard), not a video progress bar; if it ever tracks the film’s running time it has become the thing the kit bans."
+ },
+ "best_for": [
+  "onboarding & setup speed",
+  "time-to-value launches",
+  "self-serve & PLG",
+  "dark-mode products"
+ ],
+ "file": "themes/109-fast-charge.html"
+}

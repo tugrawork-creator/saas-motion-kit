@@ -1,0 +1,80 @@
+{
+ "id": "104",
+ "slug": "chip-reveal",
+ "name": "Chip Reveal",
+ "category": "hardware-ad",
+ "summary": "The silicon keynote slide, retold for software: 38 dashboards are dies on a wafer, Pulse is the one packaged engine they feed, and its floorplan lights block by block until the decision leaves the chip for a human.",
+ "look": "A deep indigo ground seen top-down and gridded: a wafer map, a leaded package with 38 fan-in traces and a die floorplan with hatched blocks and a bond-pad ring, lit in warm gold with one coral block; mono block labels, heavy sans numerals for specs, left-aligned headlines and a square-cornered gold CTA.",
+ "components": [
+  {
+   "name": "Wafer map",
+   "role": "38 dashboards as dies on one wafer (rows of 4, 6, 6, 6, 6, 6, 4), each with a mini floorplan and a trace of its chart; a probe reticle sits on one die at a time"
+  },
+  {
+   "name": "Package and fan-in",
+   "role": "a dark leaded package carrying the Acme mark, with 38 traces fanning in at 45° from all four sides and gold pulses travelling inward; 40 leads, two left unconnected"
+  },
+  {
+   "name": "Die floorplan",
+   "role": "a square die with a ring of 80 bond pads and seven hatched blocks in 12 px channels: ingest, baseline, detect, explain, notify, plus an unlit clock and history"
+  },
+  {
+   "name": "Spec block",
+   "role": "a mono index and name, one heavy numeral and a mono unit line inside each block; lit means a gold wash, a 1.8 px outline and a bloom, and coral is reserved for detect"
+  },
+  {
+   "name": "Bus bridge",
+   "role": "three short parallel gold lines crossing a channel between two blocks; four of them carry the order from 01 to 05"
+  },
+  {
+   "name": "Off-chip decision",
+   "role": "a bond wire from notify to a pad outside the die marked YOU DECIDE, with Roll back / Acknowledge and the tap ring: the one step the engine does not take"
+  }
+ ],
+ "motion": [
+  {
+   "name": "Block ignition",
+   "how": "one block per bar downbeat (bars 7 to 11, 2 s apart at 120 BPM): the outline draws clockwise in 0.3 s (power2.out), the wash flashes .5→.12 over 4 frames and the numeral cuts in on the next sixteenth; the bus bridge to the next block draws 0.2 s before its downbeat. Detect lights coral with the only snare in the section"
+  },
+  {
+   "name": "Decap push-in",
+   "how": "reveal to proof is one camera move: scale 1→2.4 into the package (expo.inOut 1.4 s) while the lid wipes away with a clip-path inset from the centre and uncovers the die; the proof then eases back 2.4→1 from the ingest block over its first two bars (sine.inOut)"
+  },
+  {
+   "name": "Fan-in pulses",
+   "how": "38 dots ride their traces to the package on motion paths, linear, 2 s each, started one per sixteenth note (0.125 s) in a fixed shuffled order; on the drop the last eight arrive on the same frame and the package glow steps up once. Music: a sixteenth-note arpeggio for the traces, one chord stab per block"
+  }
+ ],
+ "story": "Hook: a wafer map of 38 dies, one per dashboard, with a probe reticle crawling from die to die while the question sets. Reveal: on the drop the wafer is gone and one packaged chip sits in the centre with 38 traces fanning in: “One engine. Watching all 38.” Proof: the camera goes through the lid to the die and five blocks light in order with one spec each: ingest (38 dashboards in), baseline (1 per metric), detect in coral (Checkout conversion −18% since 09:42), explain (after deploy #2231) and notify (2 actions offered, 0 taken for you); a bond wire leaves the die for a pad marked YOU DECIDE and a human taps Roll back. CTA: “38 dashboards in. One alert out.”, three numerals and a gold Start free.",
+ "adapt": "Draw your product’s real pipeline as five or six blocks, size each by how much it matters and give every block exactly one spec you can defend: a count, a setting, a name from your UI. If the only numbers you have are benchmarks you cannot source, use counts from your story instead. Keep the user’s decision off the die.",
+ "references": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Floorplan_(microelectronics)",
+   "note": "floorplan: the schematic arrangement of a chip’s major functional blocks on its area",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Die_(integrated_circuit)",
+   "note": "die: the block a circuit is fabricated on, cut from a wafer; pictures of dies are called die shots",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Wafer_testing",
+   "note": "wafer testing: every die is probed and the results are kept in a wafermap, the hook’s picture",
+   "verified": true
+  }
+ ],
+ "fit": {
+  "readability": 2,
+  "trust": 3,
+  "effort": "high",
+  "risk": "A floorplan is dense by nature: seven labels and five specs only read if they light one at a time and the camera stays close, so never hold the fully lit die for less than two bars. Spec slides also invite invented numbers; every figure here is a count from the story, and yours should be as checkable."
+ },
+ "best_for": [
+  "AI & data infrastructure",
+  "engine or platform launches",
+  "developer keynotes",
+  "technical buyers"
+ ],
+ "file": "themes/104-chip-reveal.html"
+}

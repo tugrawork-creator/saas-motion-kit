@@ -1,0 +1,80 @@
+{
+ "id": "102",
+ "slug": "exploded-view",
+ "name": "Exploded View",
+ "category": "hardware-ad",
+ "summary": "The teardown diagram, retold for software: 38 dashboards lie knolled like loose parts, snap into one object, and Pulse then pulls apart into five labelled layers so you can follow one signal up to a human.",
+ "look": "A warm light-grey studio sweep, an isometric stack of ceramic, teal-glass and aluminium slabs with soft contact shadows, hairline leaders and dashed projection lines, numbered mono callouts, Instrument Serif headlines set like plate captions, an ink CTA, and coral only on the layer that finds the drop and the button a human taps.",
+ "components": [
+  {
+   "name": "Parts mat",
+   "role": "38 thin dashboard tiles knolled on a 7 × 6 isometric grid with the corners removed, each with its own glyph and a few amber or coral badges; a dimension line along the mat counts them"
+  },
+  {
+   "name": "Layer stack",
+   "role": "five rounded slabs on one vertical axis (sources, watch, detect, explain, decide) in ceramic, teal glass and aluminium, with two-tone sides and a blurred contact shadow under each"
+  },
+  {
+   "name": "Glass top",
+   "role": "the dark top layer is the only screen: closed it carries the Acme mark, open it carries the alert with Roll back / Acknowledge and the tap ring"
+  },
+  {
+   "name": "Leader callout",
+   "role": "a 4.5 px dot on the part, a 1.3 px hairline, a teal mono number, a tracked mono name and one plain line of copy; never more than five on screen"
+  },
+  {
+   "name": "Projection lines",
+   "role": "dashed hairlines joining the corners of neighbouring layers plus a bracket that measures the stack; the right-hand ones are teal and carry small arrows for the signal’s way up"
+  },
+  {
+   "name": "Plate caption",
+   "role": "a FIG. number and a short legend under a hairline rule at the foot of every frame, as on a printed plate"
+  }
+ ],
+ "motion": [
+  {
+   "name": "Axis explode",
+   "how": "layers translate on Y only: layer n travels (n−1) × 132 px, top layer first, stagger 0.06 s, power3.out 0.9 s, while each contact shadow widens and fades with height; the projection lines draw between the corners in the last 0.3 s"
+  },
+  {
+   "name": "Leader draw-on",
+   "how": "the dot scales 0→1 in 0.12 s, the hairline draws by stroke-dashoffset in 0.3 s (power2.out), the label fades up 8 px in 0.25 s; one callout per bar (2 s at 120 BPM), bottom to top, each on a dry woodblock hit"
+  },
+  {
+   "name": "Snap shut",
+   "how": "on the drop the 38 tiles fly to the centre along the two iso axes (expo.in 0.5 s, 0.02 s stagger) and the cut lands on impact; at the CTA the stack closes with power4.in 0.35 s and stops dead on the downbeat with a low thunk and a 2-frame, 4 px camera dip, no overshoot"
+  }
+ ],
+ "story": "Hook: 38 dashboards lie knolled on a mat like loose parts while the question sets in serif. Reveal: on the drop the parts snap into one object with the Acme mark on its glass top: “Acme Pulse. All 38, in one object.” Proof: the object separates along one axis into five layers and the callouts arrive bottom to top: sources (38 dashboards), watch (every metric, every minute), detect (Checkout conversion −18%), explain (since 09:42, after deploy #2231) and decide, where a human taps Roll back on the top layer. CTA: the stack snaps shut; “Now you know what’s inside.” and an ink Start free.",
+ "adapt": "List the four or five things your product really does between its input and the user’s decision and make each one a layer, in order, with the surface the user touches on top. Put one true detail on every layer (a count, a timestamp, a name from your own UI) and let the explode follow a single item through them. If you cannot name the layers, the film will show it before your viewers do.",
+ "references": [
+  {
+   "url": "https://en.wikipedia.org/wiki/Exploded-view_drawing",
+   "note": "exploded view: parts drawn slightly apart to show their relationship and order of assembly",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Isometric_projection",
+   "note": "isometric projection: the 3D-on-2D method of technical and engineering drawings used for the stack",
+   "verified": true
+  },
+  {
+   "url": "https://en.wikipedia.org/wiki/Knolling",
+   "note": "knolling: laying loose tools out at right angles, the parts mat of the hook (redirects to the Tom Sachs article)",
+   "verified": true
+  }
+ ],
+ "fit": {
+  "readability": 3,
+  "trust": 3,
+  "effort": "med",
+  "risk": "An exploded view explains architecture, not benefit: five labels are already the reading limit, so every callout has to stay a few words and the film must follow one signal upward instead of touring the parts. Text drawn in the isometric plane shears and dies below about 19 px."
+ },
+ "best_for": [
+  "how-it-works explainers",
+  "developer & infrastructure tools",
+  "AI products that must show their reasoning",
+  "technical buyers"
+ ],
+ "file": "themes/102-exploded-view.html"
+}
