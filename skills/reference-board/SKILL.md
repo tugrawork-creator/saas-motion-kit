@@ -37,6 +37,6 @@ Borrow grammar (rhythm, structure, a transition type, a camera idea). Never take
 
 ## Honest limits
 
-- Only hard cuts are measured. Dissolves, whips and fades through black are not cuts.
+- Only hard cuts are measured. Dissolves, whips and fades through black are not cuts, and a cut between two similar dark shots can be missed at the default threshold (`--threshold 0.05` usually finds it).
 - The reading compares pace and length with the brief. It cannot judge taste, story or craft: that is the user's call at the gate.
 - A reference is something to learn from. A look so close it could pass for theirs is not borrowing grammar.

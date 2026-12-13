@@ -1,5 +1,25 @@
 # Changelog
 
+## v2.1: choose your references, install as a plugin, and a seventh film (2026-12-13)
+
+**Added**
+- `tools/reference_board.py`: builds one local page from every reference you broke down. It shows each candidate's contact sheet, its shots on a shared time scale and its rhythm numbers; reads each one against your brief's tone and length (quoting `creative/tone-matrix.md`) and, with `--storyboard`, against your own ledger's cutting rate; and turns your ticks into credited `REFERENCES.md` rows, `ref:` tags and a credit line. The page loads nothing from the network and keeps your choices in the browser's local storage.
+- `skills/reference-board/`: a second skill that walks through choosing references: break the candidates down, build the board, read it against the brief, and write the credited rows. It works only with files the user already has.
+- `.claude-plugin/`: the repository is now a Claude Code plugin and its own marketplace (`claude plugin marketplace add tugrawork-creator/saas-motion-kit`, `claude plugin install saas-motion-kit@saas-motion-kit`).
+- `examples/seventh-film/`: the six-films script in theme 110 Homing Arrow (12 s, 1080×1080, silent). It is the first example built one scene per file for HyperFrames 0.10: a root that only mounts five sub-compositions, and a shared rig that keeps the arrow, the readout and the ticks continuous across the cuts. New component: the cause tag. `lint` reports 0 errors and 0 warnings on HyperFrames 0.10.40. The render is on the v2.1 release.
+- `docs/reference-board.jpg` and `docs/seventh-film.jpg` for the README.
+
+**Changed**
+- The skill moved to `skills/saas-motion-video/` (the plugin's standard location) and now reads the kit's files from the kit root, so it works from any project folder. `.claude/skills/` keeps a short pointer for people who clone the repository.
+- `tools/breakdown.py` also writes `breakdown.json`, which the board reads.
+- The brief stage of `/saas-motion-video` builds the board and lets the user choose before anything is credited. `creative/references.md` has a section on choosing.
+- The READMEs lead with v2.1, show both ways to start (plugin or clone) and fold the v2.0 notes underneath.
+- `.github/workflows/variety-audit.yml` checks the plugin manifests and that the plugin version matches the newest changelog entry, so installed copies keep receiving updates.
+
+**Known limits**
+- The board reads pace and length. Taste, story and craft stay with you.
+- Only hard cuts are measured. A cut between two similar dark shots can be missed at the default threshold; `--threshold 0.05` found every cut in the test reel where the default missed two of four.
+
 ## v2.0: your films, and ten hardware ads (2026-12-13)
 
 **Added**

@@ -58,4 +58,4 @@ The board puts every candidate you broke down on one page:
 
 The page loads nothing from the network, and your ticks stay in the browser's local storage. It reads the pace; the taste is yours.
 
-`breakdown.py` measures hard cuts. With its default threshold of 0.1, it found every hard cut in the kit's own films with no false ones. Dissolves, whips and fades through black aren't cuts, so split those shots by hand while you annotate the draft ledger.
+`breakdown.py` measures hard cuts. With its default threshold of 0.1, it found every hard cut in the kit's own films with no false ones. Dissolves, whips and fades through black aren't cuts, so split those shots by hand while you annotate the draft ledger. A cut between two similar dark shots can also slip under the default: in a test reel of near-black frames it missed two cuts out of four, and `--threshold 0.05` found them all. If the contact sheet shows fewer shots than you counted, lower the threshold.

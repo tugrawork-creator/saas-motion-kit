@@ -177,7 +177,7 @@ footer{margin-top:26px;font-size:13px;color:var(--muted)}
   <p class="rule"><b>The rule:</b> borrow grammar (rhythm, structure, a transition type, a camera idea), never assets (their footage, music, characters, logos or copy), and credit every reference by name and link. The videos, their frames and this page stay on your machine.</p>
 </header>
 <main id="cards"></main>
-<footer>Built by <code>tools/reference_board.py</code>. Only hard cuts are measured: dissolves, whips and fades are not cuts. Your ticks and notes are stored in this browser only.</footer>
+<footer>Built by <code>tools/reference_board.py</code>. Only hard cuts are measured: dissolves, whips and fades are not cuts, and a cut between two similar dark shots can be missed (re-run breakdown.py with --threshold 0.05). Your ticks and notes are stored in this browser only.</footer>
 <script>
 const DATA = __DATA__;
 const KEY = "saas-motion-kit:reference-board:" + location.pathname;
