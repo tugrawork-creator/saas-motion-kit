@@ -9,6 +9,7 @@ which is git-ignored):
   breakdown.md  the credit, rhythm numbers (cuts per 10 s, shot lengths, the first three seconds),
                 a shot list and a draft ledger in the templates/STORYBOARD.md format, to study and annotate
   sheet.jpg     one frame from the middle of every shot, with timestamps
+  breakdown.json the same numbers as data, for tools/reference_board.py (compare several references side by side)
 
 Use it on videos you can watch legally, keep the video and its frames on your machine, and credit the
 creator wherever you use what you learned (see creative/references.md). Needs ffmpeg, ffprobe and pillow.
@@ -111,8 +112,13 @@ def main():
     for i, (s, d) in enumerate(shots):
         lines.append(f"| {i + 1} | {int(s // 60)}:{s % 60:04.1f} | {d:.2f} | | | | {'end' if i == len(shots) - 1 else '?'} | | | | | | | | |")
     open(os.path.join(out, "breakdown.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    data = {"id": a.id, "creator": a.creator, "title": a.title or os.path.basename(a.video), "url": a.url,
+            "duration": round(total, 3), "threshold": a.threshold, "cuts": [round(t, 3) for t in cs],
+            "shots": [[round(s, 3), round(d, 3)] for s, d in shots]}
+    json.dump(data, open(os.path.join(out, "breakdown.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(f"{len(shots)} shots in {total:.1f} s ({10 * len(cs) / total:.1f} cuts per 10 s, {first3} in the first 3 s)")
-    print(f"wrote {out}/breakdown.md and {out}/sheet.jpg")
+    print(f"wrote {out}/breakdown.md, breakdown.json and sheet.jpg")
+    print("compare your references side by side: python tools/reference_board.py")
 
 
 if __name__ == "__main__":
