@@ -1,6 +1,6 @@
 # Changelog
 
-## v2.0: your films, and ten hardware ads (unreleased)
+## v2.0: your films, and ten hardware ads (2026-12-13)
 
 **Added**
 - `CONTRIBUTING.md`: what you can add (a film, a theme, a transition, a tool, a lesson), the rules for a community film (show only what you may show, claim only what is true, ship only what you may redistribute, no renders in git, 2 MB per file and 8 MB per folder, one new component) and the steps for a new theme.
