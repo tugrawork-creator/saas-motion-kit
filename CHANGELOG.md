@@ -1,5 +1,26 @@
 # Changelog
 
+## v2.0: your films, and ten hardware ads (unreleased)
+
+**Added**
+- `CONTRIBUTING.md`: what you can add (a film, a theme, a transition, a tool, a lesson), the rules for a community film (show only what you may show, claim only what is true, ship only what you may redistribute, no renders in git, 2 MB per file and 8 MB per folder, one new component) and the steps for a new theme.
+- `examples/community/`: a home for films made with the kit for real products, with an index and the steps to add one.
+- `tools/preflight.py`: runs what CI runs on an example film before a pull request. It checks the required files, runs the variety audit, refuses renders and oversized files, asks for a licence note when the folder ships fonts or audio, and warns about CDN scripts without an integrity hash. `--all` checks every film under `examples/community/`.
+- `.github/PULL_REQUEST_TEMPLATE.md` and three issue forms: *Show your film*, *Theme idea* and *Something is broken*.
+- Nine themes in the **hardware-ad grammar** family, which now has ten: `102 Exploded View`, `103 Edge Light`, `104 Chip Reveal`, `105 Colourways`, `106 Drop Test`, `107 Unboxing`, `108 Handoff`, `109 Fast Charge` and `110 Homing Arrow` (each with its sheet, `data/NNN.json` and thumbnail). The gallery holds 110 themes.
+- `docs/hardware-ad-family.jpg`: the ten themes of the family for the README.
+
+**Changed**
+- `.github/workflows/variety-audit.yml` also runs on changes under `examples/community/` and runs the pre-flight on every community film.
+- `playbook/05-build.md`: both ways to install the HyperFrames skills (the `skills` CLI and the Claude Code plugin), and the one-scene-one-file layout that HyperFrames 0.10 lint asks for. The `/saas-motion-video` skill says the same.
+- The READMEs lead with v2.0, fold the v1.4 notes underneath, count 110 themes and have a Contribute section.
+
+**Checked**
+- Every example was linted with HyperFrames 0.10.40. The composition code has no errors. The single-file examples get the new structure warnings (`nested_structure_needs_subcomposition`, `timeline_track_too_dense`), and the human-layer pilot reports its git-ignored footage as missing until you generate it.
+
+**Fixed**
+- `examples/acme-suite-loop` shipped its fonts without their licence. It now has `assets/fonts/LICENSES.md` and `OFL.txt`, like the other examples.
+
 ## v1.4: learn from real films, credit the people who made them (2026-10-04)
 
 **Added**

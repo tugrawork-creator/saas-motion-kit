@@ -4,13 +4,27 @@
 
 > **The one rule: no two films should feel like the same film.** Don't repeat effects, transitions or components. Invent a new component for every film. Decide the message and the tone before you pick a single effect.
 
-This kit trains that creative muscle. It combines a staged process, a component strategy, **101 visual themes**, a **24-transition atlas** and a **variety audit** that catches repetition in your storyboard before you build it.
+This kit trains that creative muscle. It combines a staged process, a component strategy, **110 visual themes**, a **24-transition atlas** and a **variety audit** that catches repetition in your storyboard before you build it.
 
-[Türkçe README →](README.tr.md) · [Theme gallery →](https://tugrawork-creator.github.io/saas-motion-kit/) · [Transition atlas →](https://tugrawork-creator.github.io/saas-motion-kit/transitions/) · [Creative muscle →](creative) · [Six films →](examples/six-films) · [Example →](examples/acme-suite-loop)
+[Türkçe README →](README.tr.md) · [Theme gallery →](https://tugrawork-creator.github.io/saas-motion-kit/) · [Transition atlas →](https://tugrawork-creator.github.io/saas-motion-kit/transitions/) · [Creative muscle →](creative) · [Six films →](examples/six-films) · [Example →](examples/acme-suite-loop) · [Contribute →](CONTRIBUTING.md)
 
 **New: [start from a real prompt](examples/prompts).** The exact prompt behind a finished 35 s mascot promo, plus a fill-in template and what happened at each gate.
 
-## What's new in v1.4: learn from real films, credit the people who made them
+## What's new in v2.0: your films, and ten hardware ads
+
+![The hardware-ad family: ten product-ad ideas, translated for software](docs/hardware-ad-family.jpg)
+
+- **The kit is open to your films.** [`examples/community/`](examples/community) is a home for films people made with the kit, for real products. Each one keeps its brief, its storyboard with the ledger and its composition, so the next person can see how it was made. [CONTRIBUTING.md](CONTRIBUTING.md) lists what you can add (a film, a theme, a transition, a tool, a lesson) and the rules that keep it honest: show only what you may show, claim only what is true, credit what you borrowed. Would you rather just share the video? Open a [Show your film](../../issues/new?template=show-your-film.yml) issue.
+- **`tools/preflight.py`** runs on your machine what CI runs on a pull request: the required files, the variety audit, no renders or oversized files in git, and a licence for every font and sound. GitHub holds a first-time contributor's checks until a maintainer approves them, so this is how you find out in seconds.
+  ```bash
+  python tools/preflight.py examples/community/my-film
+  ```
+- **Hardware-ad grammar is a full family now: ten themes.** [101 Noise Cancelling](https://tugrawork-creator.github.io/saas-motion-kit/themes/101-noise-cancelling.html) is joined by nine more product-ad ideas, each translated into a film for software: [102 Exploded View](https://tugrawork-creator.github.io/saas-motion-kit/themes/102-exploded-view.html), [103 Edge Light](https://tugrawork-creator.github.io/saas-motion-kit/themes/103-edge-light.html), [104 Chip Reveal](https://tugrawork-creator.github.io/saas-motion-kit/themes/104-chip-reveal.html), [105 Colourways](https://tugrawork-creator.github.io/saas-motion-kit/themes/105-colourways.html), [106 Drop Test](https://tugrawork-creator.github.io/saas-motion-kit/themes/106-drop-test.html), [107 Unboxing](https://tugrawork-creator.github.io/saas-motion-kit/themes/107-unboxing.html), [108 Handoff](https://tugrawork-creator.github.io/saas-motion-kit/themes/108-handoff.html), [109 Fast Charge](https://tugrawork-creator.github.io/saas-motion-kit/themes/109-fast-charge.html), [110 Homing Arrow](https://tugrawork-creator.github.io/saas-motion-kit/themes/110-homing-arrow.html). The gallery holds **110 themes**.
+- **Checked against HyperFrames 0.10.** The examples were linted with HyperFrames 0.10.40, and the [build stage](playbook/05-build.md) now explains the one-scene-one-file layout its lint asks for and the plugin install.
+- **Fixes:** the Acme Suite loop ships the licence of its fonts.
+
+<details>
+<summary><b>What was new in v1.4: learn from real films, credit the people who made them</b></summary>
 
 - **[References](creative/references.md).** Bring real videos you love as references: the launch film everyone shared, the ad you watched three times. Learn from them in the open. **The rule: credit every reference by name and link, and borrow only grammar** (rhythm, structure, transition types, camera ideas). Never take assets: their footage, music, characters, logos or copy.
 - **`tools/breakdown.py`** breaks a reference into shots. It finds the hard cuts, measures the rhythm (cuts per 10 s, shot lengths, how fast the first 3 s go), writes a contact sheet with one frame per shot, and drafts a ledger in the storyboard format. Every breakdown opens with a credit header. Its output goes to the git-ignored `.references/`, so other people's work never lands in your repo.
@@ -19,6 +33,8 @@ This kit trains that creative muscle. It combines a staged process, a component 
   ```
 - **Credit you can't forget.** Write `ref:01` in the notes of a shot that borrows from a reference, and add the reference to [`REFERENCES.md`](templates/REFERENCES.md) next to the storyboard. `variety_audit.py`, and the GitHub Action with it, now fails when a `ref:` has no credited row with a creator and a link. The `/saas-motion-video` skill asks for reference videos at the brief.
 - **Fixes:** theme sheets no longer say "all 100 themes". `history_report.py` accepts theme ids written as numbers, `variety_audit.py` reports an unreadable time instead of crashing, and `loop_check.py` and `deliver.sh` print their usage instead of a traceback.
+
+</details>
 
 <details>
 <summary><b>What was new in v1.3: hardware ads, for software</b></summary>
@@ -72,15 +88,16 @@ This kit trains that creative muscle. It combines a staged process, a component 
 | [`creative/`](creative) | **The creative muscle:** the seven questions, tone matrix, variety rules, component forge, transition atlas, the [human layer](creative/human-layer.md) and [references](creative/references.md) |
 | [`playbook/`](playbook) | A 7-stage production playbook with a review gate at each stage |
 | [`components/`](components) | The **clean-or-imaginary** component rule: use the product's real UI when it is clean, otherwise design imaginary UI |
-| [`docs/`](docs) | GitHub Pages: the **101-theme gallery** (4 key frames, component kit, motion notes and references per theme) and the **live transition atlas** |
+| [`docs/`](docs) | GitHub Pages: the **110-theme gallery** (4 key frames, component kit, motion notes and references per theme) and the **live transition atlas** |
+| [`examples/community/`](examples/community) | **Community films:** films made with the kit for real products, each with its brief, storyboard and composition. [Add yours](CONTRIBUTING.md#add-your-film) |
 | [`examples/six-films/`](examples/six-films) | **Same story, six films:** one 12 s script built in six themes, each with its storyboard, ledger and new component, plus the shared brief |
 | [`examples/human-layer-ots/`](examples/human-layer-ots) | **Human layer pilot:** a fictional on-call engineer, the real UI tracked onto their laptop, a dive into a 3D tutorial; the fal shot list and stand-in plates |
 | [`examples/acme-suite-loop/`](examples/acme-suite-loop) | A complete HyperFrames project: a silent, seamless 40 s 3D booth loop, with its v1 → v2 variety-audit lesson |
 | [`.claude/skills/saas-motion-video/`](.claude/skills/saas-motion-video) | A Claude Code skill that runs the whole process with you |
 | [`templates/`](templates) | `BRIEF.md`, `STORYBOARD.md` and the theme-sheet template |
 | [`examples/prompts/`](examples/prompts) | Real prompts that produced finished films, each with a fill-in template |
-| [`tools/`](tools) | **Variety audit**, theme picker, history report, delivery (4K → 1080p/2K), loop-seam check, warm UI SFX synth, gallery builders |
-| [`.github/workflows/`](.github/workflows) | The variety audit as a GitHub Action: every storyboard is checked on push and pull request |
+| [`tools/`](tools) | **Variety audit**, pull-request pre-flight, theme picker, history report, delivery (4K → 1080p/2K), loop-seam check, warm UI SFX synth, gallery builders |
+| [`.github/workflows/`](.github/workflows) | The variety audit as a GitHub Action: every storyboard is checked on push and pull request, and community films get the pre-flight |
 
 ## The process in one picture
 
@@ -103,9 +120,9 @@ Promo videos for software live or die on the UI you show. The rule:
 
 Details, a decision checklist and examples: [`components/`](components).
 
-## 101 themes, one story
+## 110 themes, one story
 
-The same 45-second story about the fictional **Acme Pulse**, an AI that watches product metrics and flags anomalies, is drawn in 101 different visual languages across 11 families:
+The same 45-second story about the fictional **Acme Pulse**, an AI that watches product metrics and flags anomalies, is drawn in 110 different visual languages across 11 families:
 
 | Family | Themes |
 |---|---|
@@ -119,7 +136,7 @@ The same 45-second story about the fictional **Acme Pulse**, an AI that watches 
 | Characters & mascots | 073–082 |
 | Art movements & eras | 083–092 |
 | Camera & edit grammar | 093–100 |
-| Hardware-ad grammar (new) | 101 |
+| Hardware-ad grammar | 101–110 |
 
 Each sheet shows **Hook → Reveal → Proof moment → CTA**. It also lists six components, three motion techniques with timings, the risk to watch for, how to adapt the theme to your own product, and references. Open the [gallery](https://tugrawork-creator.github.io/saas-motion-kit/), pick two or three themes, and put them in your brief.
 
@@ -135,6 +152,7 @@ git clone https://github.com/tugrawork-creator/saas-motion-kit && cd saas-motion
 
 # 2. install the HyperFrames skills for Claude Code (not vendored here)
 npx skills add heygen-com/hyperframes
+#    or as a plugin: claude plugin marketplace add heygen-com/hyperframes && claude plugin install hyperframes@hyperframes
 
 # 3. try the example
 cd examples/acme-suite-loop
@@ -153,6 +171,10 @@ The skill walks you through the seven stages and stops at each gate.
 ## Rendered examples
 
 Rendered MP4s are attached to the [Releases](../../releases) page, so the repository stays small. The [v1.2 release](https://github.com/tugrawork-creator/saas-motion-kit/releases/tag/v1.2) has the six films, their synced grid and the Acme v1/v2 comparison.
+
+## Contribute
+
+Made a film with the kit? Add it to [`examples/community/`](examples/community), or just [show it](../../issues/new?template=show-your-film.yml). New themes, transitions, tools and hard-won lessons are welcome too. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules and a pre-flight you can run before your first pull request.
 
 ## Lessons that save hours
 

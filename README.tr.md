@@ -2,9 +2,9 @@
 
 **Yazılım ürünleri için tanıtım ve motion videolarını [HyperFrames](https://github.com/heygen-com/hyperframes) ve Claude Code ile üretme kiti.**
 
-Kit üç şeyden oluşuyor: aşamalı bir süreç, bir bileşen stratejisi ve **101 görsel tema**. Amaç, "bir lansman videosuna ihtiyacımız var" noktasından render alınmış bir MP4'e, sonuç yapay zekâ işi gibi görünmeden ulaşmak.
+Kit üç şeyden oluşuyor: aşamalı bir süreç, bir bileşen stratejisi ve **110 görsel tema**. Amaç, "bir lansman videosuna ihtiyacımız var" noktasından render alınmış bir MP4'e, sonuç yapay zekâ işi gibi görünmeden ulaşmak.
 
-[English README →](README.md) · [Tema galerisi →](https://tugrawork-creator.github.io/saas-motion-kit/) · [Geçiş atlası →](https://tugrawork-creator.github.io/saas-motion-kit/transitions/) · [Yaratıcı kas →](creative) · [Altı film →](examples/six-films) · [Örnek proje →](examples/acme-suite-loop)
+[English README →](README.md) · [Tema galerisi →](https://tugrawork-creator.github.io/saas-motion-kit/) · [Geçiş atlası →](https://tugrawork-creator.github.io/saas-motion-kit/transitions/) · [Yaratıcı kas →](creative) · [Altı film →](examples/six-films) · [Örnek proje →](examples/acme-suite-loop) · [Katkı →](CONTRIBUTING.md)
 
 > Bu repodaki bütün örneklerde **Acme** adında hayali bir şirket ve onun hayali ürünleri kullanılıyor. Gösterilen tüm rakamlar uydurmadır.
 
@@ -12,12 +12,28 @@ Kit üç şeyden oluşuyor: aşamalı bir süreç, bir bileşen stratejisi ve **
 
 **Yeni: [gerçek bir prompt ile başlayın](examples/prompts).** Bitmiş, 35 saniyelik maskotlu bir tanıtım videosunu üreten prompt'un kendisi, doldurulabilir şablonu ve her kapıda neler olduğu.
 
-## v1.4'te neler yeni: gerçek filmlerden öğren, yapanları an
+## v2.0'da neler yeni: sizin filmleriniz ve on donanım reklamı
+
+![Donanım reklamı ailesi: yazılıma çevrilmiş on ürün reklamı fikri](docs/hardware-ad-family.jpg)
+
+- **Kit artık sizin filmlerinize açık.** [`examples/community/`](examples/community), kitle gerçek ürünler için yapılmış filmlerin yeri. Her film brief'i, hareket defteriyle storyboard'u ve kompozisyonuyla duruyor; sonraki kişi nasıl yapıldığını görebiliyor. [CONTRIBUTING.md](CONTRIBUTING.md) neleri ekleyebileceğinizi (film, tema, geçiş, araç, ders) ve işi dürüst tutan kuralları anlatıyor: yalnızca göstermeye hakkınız olanı gösterin, yalnızca doğru olanı söyleyin, ödünç aldığınızı anın. Sadece videoyu paylaşmak isterseniz bir [Show your film](../../issues/new?template=show-your-film.yml) issue'su açmanız yeterli.
+- **`tools/preflight.py`**, CI'ın pull request'te çalıştırdığı kontrolleri kendi bilgisayarınızda çalıştırıyor: gerekli dosyalar, tekrar denetimi, git'e girmemesi gereken render'lar ve büyük dosyalar, her font ve ses için lisans. GitHub ilk kez katkı yapanların kontrollerini bir bakımcı onaylayana kadar beklettiği için sonucu saniyeler içinde böyle öğreniyorsunuz.
+  ```bash
+  python tools/preflight.py examples/community/filmim
+  ```
+- **Donanım reklamı dili artık tam bir aile: on tema.** [101 Noise Cancelling](https://tugrawork-creator.github.io/saas-motion-kit/themes/101-noise-cancelling.html)'e dokuz yeni ürün reklamı fikri eklendi; her biri yazılım filmine çevrildi: [102 Exploded View](https://tugrawork-creator.github.io/saas-motion-kit/themes/102-exploded-view.html), [103 Edge Light](https://tugrawork-creator.github.io/saas-motion-kit/themes/103-edge-light.html), [104 Chip Reveal](https://tugrawork-creator.github.io/saas-motion-kit/themes/104-chip-reveal.html), [105 Colourways](https://tugrawork-creator.github.io/saas-motion-kit/themes/105-colourways.html), [106 Drop Test](https://tugrawork-creator.github.io/saas-motion-kit/themes/106-drop-test.html), [107 Unboxing](https://tugrawork-creator.github.io/saas-motion-kit/themes/107-unboxing.html), [108 Handoff](https://tugrawork-creator.github.io/saas-motion-kit/themes/108-handoff.html), [109 Fast Charge](https://tugrawork-creator.github.io/saas-motion-kit/themes/109-fast-charge.html), [110 Homing Arrow](https://tugrawork-creator.github.io/saas-motion-kit/themes/110-homing-arrow.html). Galeride **110 tema** var.
+- **HyperFrames 0.10 ile denendi.** Örnekler HyperFrames 0.10.40 ile lint'ten geçirildi. [Build aşaması](playbook/05-build.md) artık güncel lint'in istediği "her sahne ayrı dosya" düzenini ve eklenti olarak kurulumu anlatıyor.
+- **Düzeltmeler:** Acme Suite döngüsü artık fontlarının lisansını da içeriyor.
+
+<details>
+<summary><b>v1.4'te neler yeniydi: gerçek filmlerden öğren, yapanları an</b></summary>
 
 - **[Referanslar](creative/references.md).** Sevdiğin gerçek videoları referans olarak getirebilirsin: herkesin paylaştığı lansman filmi, üç kez izlediğin reklam. Onlardan açıkça öğren. **Kural: her referans adı ve linkiyle anılır ve yalnızca dil ödünç alınır** (ritim, yapı, geçiş türü, kamera fikri). Görüntü, müzik, karakter, logo ya da metin asla alınmaz.
 - **`tools/breakdown.py`** bir referansı çekimlerine ayırıyor. Sert kesimleri buluyor, ritmi ölçüyor (10 saniyedeki kesim sayısı, çekim süreleri, ilk 3 saniyenin hızı), her çekimden bir kareyle bir kontak sayfası hazırlıyor ve storyboard formatında taslak bir ledger yazıyor. Her analiz bir kredi başlığıyla açılıyor. Çıktı git'e girmeyen `.references/` klasörüne yazılıyor; başkasının emeği repona düşmüyor.
 - **Unutulamayan kredi.** Bir referanstan ödünç alan çekimin notuna `ref:01` yaz ve referansı storyboard'un yanındaki [`REFERENCES.md`](templates/REFERENCES.md)'ye ekle. `variety_audit.py` ve GitHub Action, yaratıcısı ve linki olmayan bir `ref:` gördüğünde artık hata veriyor. `/saas-motion-video` skill'i de brief aşamasında referans videoları soruyor.
 - **Düzeltmeler:** tema sayfaları artık "all 100 themes" demiyor. `history_report.py` sayı olarak yazılmış tema numaralarını kabul ediyor, `variety_audit.py` okunamayan bir süreyi çökmeden bildiriyor, `loop_check.py` ve `deliver.sh` hata yerine kullanım bilgisini gösteriyor.
+
+</details>
 
 <details>
 <summary><b>v1.3'te neler yeniydi: donanım reklamları, yazılım için</b></summary>
@@ -64,15 +80,16 @@ Kit üç şeyden oluşuyor: aşamalı bir süreç, bir bileşen stratejisi ve **
 |---|---|
 | `creative/` | **Yaratıcı kas:** 7 soru, ton matrisi, tekrar kuralları, bileşen atölyesi, geçiş atlası, insan katmanı ve referanslar |
 | `examples/human-layer-ots/` | **İnsan katmanı pilotu:** kurgusal nöbetçi mühendis, laptop ekranına takip edilen gerçek arayüz, 3D tutorial'a dalış; fal shot listesi ve yer tutucu plate'ler |
+| `examples/community/` | **Topluluk filmleri:** kitle gerçek ürünler için yapılmış filmler; her biri brief'i, storyboard'u ve kompozisyonuyla. [Sizinkini ekleyin](CONTRIBUTING.md#add-your-film) |
 | `playbook/` | Her aşamanın sonunda bir karar kapısı olan 7 aşamalı üretim rehberi |
 | `components/` | **Temiz ya da hayali bileşen** kuralı: ürünün arayüzü temizse gerçeğini canlandır, değilse hayali bileşen tasarla |
-| `docs/` | Tema galerisi (GitHub Pages). **101 tema** var; her birinde 4 anahtar kare, bileşen kiti, hareket notları ve referanslar bulunuyor |
+| `docs/` | Tema galerisi (GitHub Pages). **110 tema** var; her birinde 4 anahtar kare, bileşen kiti, hareket notları ve referanslar bulunuyor |
 | `examples/six-films/` | **Aynı hikâye, altı film:** tek bir 12 sn'lik senaryonun altı temadaki hâli; her birinin storyboard'u, hareket defteri ve yeni bileşeni, ayrıca ortak brief |
 | `examples/acme-suite-loop/` | Eksiksiz bir HyperFrames projesi: stant ekranı için sessiz, kesintisiz dönen 40 saniyelik 3D döngü |
 | `.claude/skills/saas-motion-video/` | Bütün süreci sizinle birlikte yürüten Claude Code skill'i |
 | `templates/` | BRIEF, STORYBOARD ve tema sayfası şablonları |
 | `examples/prompts/` | Bitmiş videoları üreten gerçek prompt'lar ve şablonları |
-| `tools/` | **Tekrar denetimi**, fal shot listesi çalıştırıcı, yeşil ekran takibi, tema seçici, geçmiş raporu, teslim (4K → 1080p/2K), döngü birleşim kontrolü, sıcak arayüz efekt sesi üretici, galeri araçları |
+| `tools/` | **Tekrar denetimi**, pull request ön kontrolü, fal shot listesi çalıştırıcı, yeşil ekran takibi, tema seçici, geçmiş raporu, teslim (4K → 1080p/2K), döngü birleşim kontrolü, sıcak arayüz efekt sesi üretici, galeri araçları |
 | `.github/workflows/` | GitHub Action olarak tekrar denetimi: her push ve pull request'te bütün storyboard'lar kontrol edilir |
 
 ## Süreç: 7 aşama, 7 kapı
@@ -93,9 +110,9 @@ Her aşama bir **insan kararıyla** biter. Üretimi ajan yapar, zevk kararların
 - **Temiz değilse** (eski ekranlar, kalabalık yönetim panelleri, henüz tasarlanmamış ürün): **hayali bileşenler** tasarlayın. Bunlar ürünün gerçekten ne yaptığını anlatan, sadeleştirilmiş arayüz parçalarıdır.
 - **Asla** olmayan bir özelliği, sahte rakamı ya da uydurma müşteriyi göstermeyin.
 
-## 101 tema, tek hikâye
+## 110 tema, tek hikâye
 
-Aynı 45 saniyelik hikâye 11 ailede 101 farklı görsel dille çizildi. Hikâye hayali **Acme Pulse** ürünü üzerine: metrikleri arka planda izleyen, anomaliyi müşteri fark etmeden yakalayan ve kararı insana bırakan bir yapay zekâ. Galeriden beğendiğiniz temaları seçip numaralarını brief'inize yazmanız yeterli.
+Aynı 45 saniyelik hikâye 11 ailede 110 farklı görsel dille çizildi. Hikâye hayali **Acme Pulse** ürünü üzerine: metrikleri arka planda izleyen, anomaliyi müşteri fark etmeden yakalayan ve kararı insana bırakan bir yapay zekâ. Galeriden beğendiğiniz temaları seçip numaralarını brief'inize yazmanız yeterli.
 
 ## Hızlı başlangıç
 
@@ -112,6 +129,10 @@ Ardından repo kökünde Claude Code'u açın ve şunu yazın:
 ```
 /saas-motion-video  https://urununuz.com için 45 sn'lik LinkedIn tanıtımı yapalım. Tema 055 (Bento Grid), müzikli, seslendirmesiz.
 ```
+
+## Katkı
+
+Kitle bir film mi yaptınız? [`examples/community/`](examples/community) altına ekleyin ya da yalnızca [gösterin](../../issues/new?template=show-your-film.yml). Yeni temalar, geçişler, araçlar ve zor öğrenilmiş dersler de memnuniyetle kabul edilir. Kurallar ve ilk pull request'ten önce çalıştırabileceğiniz ön kontrol [CONTRIBUTING.md](CONTRIBUTING.md) dosyasında (İngilizce).
 
 ## Deneyimden çıkan dersler
 
