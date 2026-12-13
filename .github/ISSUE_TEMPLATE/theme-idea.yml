@@ -1,0 +1,45 @@
+name: Theme idea
+description: Propose a visual language the gallery does not have yet.
+title: "Theme: "
+labels: ["theme"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Working name
+      placeholder: "Exploded View"
+    validations:
+      required: true
+  - type: textarea
+    id: world
+    attributes:
+      label: The visual world in two or three sentences
+      description: Ground, palette, type, the hero component and the camera idea.
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: How it tells the Acme Pulse story
+      description: "Hook, reveal, proof moment (checkout conversion −18%, a human presses Roll back) and CTA: one line each."
+  - type: textarea
+    id: different
+    attributes:
+      label: Which existing themes is it closest to, and how is it different?
+      description: Browse the gallery first. A theme earns its place when its frames could not be mistaken for another sheet.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links that explain the grammar you are borrowing. Grammar only, never assets.
+  - type: dropdown
+    id: build
+    attributes:
+      label: Will you draw the sheet yourself?
+      options:
+        - "Yes, I will open a pull request"
+        - "No, I am leaving the idea here"
+    validations:
+      required: true

@@ -1,0 +1,42 @@
+name: Show your film
+description: Share a video you made with the kit. No pull request needed.
+title: "Film: "
+labels: ["showcase"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Where can we watch it?
+      placeholder: https://…
+    validations:
+      required: true
+  - type: input
+    id: product
+    attributes:
+      label: Product and format
+      placeholder: "Acme Pulse · 45 s · 9:16 · music, no voiceover"
+    validations:
+      required: true
+  - type: input
+    id: theme
+    attributes:
+      label: Theme you started from
+      description: The number and name from the gallery, or "my own".
+      placeholder: "055 Bento Grid"
+  - type: textarea
+    id: component
+    attributes:
+      label: The new component you invented
+      description: Every film invents at least one. What is yours, and what does it show?
+  - type: textarea
+    id: lesson
+    attributes:
+      label: What would you tell the next person?
+      description: Something the audit caught, a stage you would do differently, a lesson that cost you hours.
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission
+      options:
+        - label: I made this film, and I am happy for it to be linked from this repository.
+          required: true

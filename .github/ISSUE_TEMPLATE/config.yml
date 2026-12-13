@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add your film or a theme
+    url: https://github.com/tugrawork-creator/saas-motion-kit/blob/main/CONTRIBUTING.md
+    about: How to contribute a film, a theme, a transition or a tool.
+  - name: Report a security problem
+    url: https://github.com/tugrawork-creator/saas-motion-kit/blob/main/SECURITY.md
+    about: Please do not open a public issue for security problems.

@@ -1,0 +1,24 @@
+name: Something is broken
+description: A tool crashes, a doc is wrong, a gallery page looks off.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to see it
+      description: The command you ran and its output, or the page and what you clicked.
+      render: shell
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Where
+      placeholder: "Windows 11 · Python 3.12 · hyperframes 0.10.40"
